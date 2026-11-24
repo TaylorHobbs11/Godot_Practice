@@ -1,0 +1,60 @@
+extends CharacterBody2D
+
+@onready var animation_tree: AnimationTree = $Animation/AnimationTree
+@onready var move_state_machine = $Animation/AnimationTree.get("parameters/MoveStateMachine/playback")
+@onready var tool_state_machine = $Animation/AnimationTree.get("parameters/ToolStateMachine/playback")
+var current_tool: Enum.Tool = Enum.Tool.AXE
+var current_seed: Enum.Seed = Enum.Seed.TOMATO
+
+var direction: Vector2
+var move_speed: float = 50.0
+
+var can_move: bool = true
+
+func _physics_process(_delta: float) -> void:
+	if can_move:
+		get_basic_input()
+		move()
+		animate()
+
+func get_basic_input() -> void:
+	if Input.is_action_just_pressed("tool_forward") or Input.is_action_just_pressed("tool_backward"):
+		var tool_direction = Input.get_axis("tool_backward", "tool_forward")
+		current_tool = posmod(current_tool + int(tool_direction), Enum.Tool.size()) as Enum.Tool
+	
+	if Input.is_action_just_pressed("seed_forward"):
+		current_seed = posmod(current_seed + 1, Enum.Seed.size()) as Enum.Seed
+		print(current_seed)
+	
+	if Input.is_action_just_pressed("action"):
+		tool_state_machine.travel(Data.TOOL_STATE_ANIMATIONS[current_tool])
+		animation_tree.set("parameters/ToolOneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+
+
+func move() -> void:
+	direction = Input.get_vector("left", "right", "up", "down")
+	velocity = direction * move_speed
+	move_and_slide()
+
+func animate() -> void:
+	if direction:
+		move_state_machine.travel("Walk")
+		var direction_animation = Vector2(round(direction.x), round(direction.y))
+		animation_tree.set("parameters/MoveStateMachine/Walk/blend_position", direction_animation)
+		animation_tree.set("parameters/MoveStateMachine/Idle/blend_position", direction_animation)
+		for animation in Data.TOOL_STATE_ANIMATIONS.values():
+			var animation_name: String = "parameters/ToolStateMachine/" + animation + "/blend_position"
+			animation_tree.set(animation_name, direction_animation)
+	else:
+		move_state_machine.travel("Idle")
+
+func tool_use_emit() -> void:
+	print('tool')
+
+
+func _on_animation_tree_animation_finished(anim_name: StringName) -> void:
+	can_move = true
+
+
+func _on_animation_tree_animation_started(anim_name: StringName) -> void:
+	can_move = false
