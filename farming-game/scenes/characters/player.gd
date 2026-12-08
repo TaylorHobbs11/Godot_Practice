@@ -7,6 +7,7 @@ var current_tool: Enum.Tool = Enum.Tool.AXE
 var current_seed: Enum.Seed = Enum.Seed.TOMATO
 
 var direction: Vector2
+var last_direction: Vector2
 var move_speed: float = 50.0
 
 var can_move: bool = true
@@ -16,6 +17,9 @@ func _physics_process(_delta: float) -> void:
 		get_basic_input()
 		move()
 		animate()
+	
+	if direction:
+		last_direction = direction
 
 func get_basic_input() -> void:
 	if Input.is_action_just_pressed("tool_forward") or Input.is_action_just_pressed("tool_backward"):
@@ -30,7 +34,7 @@ func get_basic_input() -> void:
 		tool_state_machine.travel(Data.TOOL_STATE_ANIMATIONS[current_tool])
 		animation_tree.set("parameters/ToolOneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
 
-
+		
 func move() -> void:
 	direction = Input.get_vector("left", "right", "up", "down")
 	velocity = direction * move_speed
@@ -49,7 +53,8 @@ func animate() -> void:
 		move_state_machine.travel("Idle")
 
 func tool_use_emit() -> void:
-	print('tool')
+	SignalHub.emit_tool_use(current_tool, position + direction * 16 + Vector2(0,4))
+	print(current_tool)
 
 
 func _on_animation_tree_animation_finished(anim_name: StringName) -> void:
