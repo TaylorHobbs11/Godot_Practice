@@ -1,5 +1,7 @@
 extends CharacterBody2D
 
+const GROUP_NAME: String = "Player"
+
 @onready var animation_tree: AnimationTree = $Animation/AnimationTree
 @onready var move_state_machine = $Animation/AnimationTree.get("parameters/MoveStateMachine/playback")
 @onready var tool_state_machine = $Animation/AnimationTree.get("parameters/ToolStateMachine/playback")
@@ -11,6 +13,9 @@ var last_direction: Vector2
 var move_speed: float = 50.0
 
 var can_move: bool = true
+
+func _enter_tree() -> void:
+	add_to_group(GROUP_NAME)
 
 func _physics_process(_delta: float) -> void:
 	if can_move:

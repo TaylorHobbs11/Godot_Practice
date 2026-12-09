@@ -25,10 +25,10 @@ func _on_tool_use(tool: Enum.Tool, pos: Vector2):
 			print(grid_coord)
 			if grass_layer.get_cell_tile_data(grid_coord).get_custom_data("Farmable"):
 				soil_layer.set_cells_terrain_connect([grid_coord], 0, 0)
-		Enum.Tool.AXE:
-			pass
-		Enum.Tool.SWORD:
-			pass
+		Enum.Tool.AXE, Enum.Tool.SWORD:
+			for object in get_tree().get_nodes_in_group("Objects"):
+				if object.position.distance_to(pos) < 20:
+					object.hit(tool)
 		Enum.Tool.WATER:
 			if has_soil:
 				water_patch_layer.set_cell(grid_coord, 0, Vector2i(randi_range(0, 2), 0))
