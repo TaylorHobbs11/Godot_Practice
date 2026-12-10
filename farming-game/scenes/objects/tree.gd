@@ -45,3 +45,10 @@ func create_apples(num: int) -> void:
 func get_apple():
 	if apples.get_children():
 		apples.get_children().pick_random().queue_free()
+
+func reset():
+	if health > 0:
+		for apple in apples.get_children():
+			apple.queue_free()
+		create_apples(randi_range(0,3))
+		health = 3

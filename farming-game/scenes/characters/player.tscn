@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dbmbhotl3mjb4" path="res://scenes/characters/player.gd" id="2_76oj4"]
 [ext_resource type="Texture2D" uid="uid://bp3sfnx2rutrs" path="res://graphics/characters/main/main_basic.png" id="3_6eyoc"]
+[ext_resource type="PackedScene" uid="uid://brl0me0ik87pi" path="res://scenes/ui/tool_ui.tscn" id="3_76oj4"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_atpat"]
 radius = 3.0
@@ -1026,6 +1027,7 @@ blend_point_7/name = &"idle_left 3"
 blend_point_8/node = SubResource("AnimationNodeAnimation_3wg1y")
 blend_point_8/pos = Vector2(0, 0)
 blend_point_8/name = &"idle_down 2"
+triangles = PackedInt32Array(0, 3, 4, 0, 2, 5, 1, 3, 6, 1, 2, 7, 1, 3, 8, 0, 3, 8, 1, 2, 8, 0, 2, 8)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_yewv4"]
 animation = &"walk_up"
@@ -1082,6 +1084,7 @@ blend_point_7/name = &"walk_left 3"
 blend_point_8/node = SubResource("AnimationNodeAnimation_k4v7y")
 blend_point_8/pos = Vector2(0, 0)
 blend_point_8/name = &"walk_down 2"
+triangles = PackedInt32Array(2, 3, 4, 0, 2, 5, 1, 3, 6, 0, 1, 7, 2, 3, 8, 1, 3, 8, 0, 1, 8, 0, 2, 8)
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kmyvj"]
 advance_mode = 2
@@ -1155,6 +1158,7 @@ blend_point_7/name = &"7"
 blend_point_8/node = SubResource("AnimationNodeAnimation_hnvwh")
 blend_point_8/pos = Vector2(-1, -1)
 blend_point_8/name = &"8"
+triangles = PackedInt32Array(0, 2, 3, 0, 1, 3, 1, 3, 4, 2, 3, 5, 0, 2, 6, 0, 1, 6, 1, 6, 7, 2, 6, 8)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_vwwfy"]
 animation = &"fish_up"
@@ -1211,6 +1215,7 @@ blend_point_7/name = &"7"
 blend_point_8/node = SubResource("AnimationNodeAnimation_6aj6e")
 blend_point_8/pos = Vector2(1, -1)
 blend_point_8/name = &"8"
+triangles = PackedInt32Array(1, 3, 4, 0, 3, 4, 1, 2, 4, 0, 2, 4, 1, 3, 5, 0, 3, 6, 1, 2, 7, 0, 2, 8)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_n7k00"]
 animation = &"hoe_left"
@@ -1267,6 +1272,7 @@ blend_point_7/name = &"7"
 blend_point_8/node = SubResource("AnimationNodeAnimation_18mi3")
 blend_point_8/pos = Vector2(0, 0)
 blend_point_8/name = &"8"
+triangles = PackedInt32Array(3, 4, 6, 1, 2, 6, 4, 5, 7, 0, 1, 7, 4, 7, 8, 1, 7, 8, 4, 6, 8, 1, 6, 8)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_3uc7m"]
 animation = &"seed_left"
@@ -1323,6 +1329,7 @@ blend_point_7/name = &"7"
 blend_point_8/node = SubResource("AnimationNodeAnimation_qdswu")
 blend_point_8/pos = Vector2(-1, -1)
 blend_point_8/name = &"8"
+triangles = PackedInt32Array(2, 3, 4, 0, 1, 4, 2, 4, 5, 0, 4, 5, 0, 5, 6, 2, 5, 6, 2, 6, 7, 0, 6, 8)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_itbg4"]
 animation = &"sword_left"
@@ -1379,6 +1386,7 @@ blend_point_7/name = &"7"
 blend_point_8/node = SubResource("AnimationNodeAnimation_g65n5")
 blend_point_8/pos = Vector2(0, 0)
 blend_point_8/name = &"8"
+triangles = PackedInt32Array(4, 5, 6, 0, 1, 6, 3, 4, 7, 1, 2, 7, 4, 7, 8, 1, 7, 8, 4, 6, 8, 1, 6, 8)
 
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_25jl8"]
 animation = &"water_left"
@@ -1435,6 +1443,7 @@ blend_point_7/name = &"7"
 blend_point_8/node = SubResource("AnimationNodeAnimation_bl5np")
 blend_point_8/pos = Vector2(1, -1)
 blend_point_8/name = &"8"
+triangles = PackedInt32Array(2, 3, 4, 0, 1, 4, 3, 4, 5, 0, 4, 5, 0, 5, 6, 3, 5, 6, 0, 6, 7, 3, 6, 8)
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6aj6e"]
 advance_mode = 2
@@ -1577,19 +1586,30 @@ root_node = NodePath("../..")
 tree_root = SubResource("AnimationNodeBlendTree_inhyd")
 anim_player = NodePath("../AnimationPlayer")
 parameters/ToolStateMachine/Axe/blend_position = Vector2(0, 0)
+parameters/ToolStateMachine/Axe/observer = null
 parameters/ToolStateMachine/Fish/blend_position = Vector2(0, 0)
+parameters/ToolStateMachine/Fish/observer = null
 parameters/ToolStateMachine/Hoe/blend_position = Vector2(0, 0)
+parameters/ToolStateMachine/Hoe/observer = null
 parameters/ToolStateMachine/Seed/blend_position = Vector2(0, 0)
+parameters/ToolStateMachine/Seed/observer = null
 parameters/ToolStateMachine/Sword/blend_position = Vector2(0, 0)
+parameters/ToolStateMachine/Sword/observer = null
 parameters/ToolStateMachine/Water/blend_position = Vector2(0, 0)
+parameters/ToolStateMachine/Water/observer = null
 parameters/MoveStateMachine/Idle/blend_position = Vector2(0, 0)
+parameters/MoveStateMachine/Idle/observer = null
 parameters/MoveStateMachine/Walk/blend_position = Vector2(0, 0)
+parameters/MoveStateMachine/Walk/observer = null
 parameters/ToolOneShot/active = false
 parameters/ToolOneShot/internal_active = false
 parameters/ToolOneShot/request = 0
+parameters/ToolOneShot/observer = null
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1962618867]
 zoom = Vector2(4, 4)
+
+[node name="ToolUI" parent="." unique_id=717504854 instance=ExtResource("3_76oj4")]
 
 [connection signal="animation_finished" from="Animation/AnimationTree" to="." method="_on_animation_tree_animation_finished"]
 [connection signal="animation_started" from="Animation/AnimationTree" to="." method="_on_animation_tree_animation_started"]

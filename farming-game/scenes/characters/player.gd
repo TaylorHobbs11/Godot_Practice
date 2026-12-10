@@ -5,6 +5,7 @@ const GROUP_NAME: String = "Player"
 @onready var animation_tree: AnimationTree = $Animation/AnimationTree
 @onready var move_state_machine = $Animation/AnimationTree.get("parameters/MoveStateMachine/playback")
 @onready var tool_state_machine = $Animation/AnimationTree.get("parameters/ToolStateMachine/playback")
+@onready var tool_ui: Control = $ToolUI
 var current_tool: Enum.Tool = Enum.Tool.AXE
 var current_seed: Enum.Seed = Enum.Seed.TOMATO
 
@@ -30,10 +31,11 @@ func get_basic_input() -> void:
 	if Input.is_action_just_pressed("tool_forward") or Input.is_action_just_pressed("tool_backward"):
 		var tool_direction = Input.get_axis("tool_backward", "tool_forward")
 		current_tool = posmod(current_tool + int(tool_direction), Enum.Tool.size()) as Enum.Tool
-	
+		tool_ui.reveal(true)
+
 	if Input.is_action_just_pressed("seed_forward"):
 		current_seed = posmod(current_seed + 1, Enum.Seed.size()) as Enum.Seed
-		print(current_seed)
+		tool_ui.reveal(false)
 	
 	if Input.is_action_just_pressed("action"):
 		tool_state_machine.travel(Data.TOOL_STATE_ANIMATIONS[current_tool])

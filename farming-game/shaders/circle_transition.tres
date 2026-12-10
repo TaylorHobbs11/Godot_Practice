@@ -1,0 +1,5 @@
+[gd_resource type="VisualShader" format=3 uid="uid://ca5u4htbo0m77"]
+
+[resource]
+mode = 1
+flags/light_only = false
