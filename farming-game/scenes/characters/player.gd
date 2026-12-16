@@ -40,6 +40,9 @@ func get_basic_input() -> void:
 	if Input.is_action_just_pressed("action"):
 		tool_state_machine.travel(Data.TOOL_STATE_ANIMATIONS[current_tool])
 		animation_tree.set("parameters/ToolOneShot/request", AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE)
+		
+	if Input.is_action_just_pressed("diagnose"):
+		SignalHub.emit_diagnose()
 
 		
 func move() -> void:

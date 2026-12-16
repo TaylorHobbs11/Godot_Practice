@@ -2,6 +2,7 @@ extends Node2D
 
 
 var plant_scene: PackedScene = preload("uid://boqy2w11hcfuy")
+var plant_info_scene: PackedScene = preload("uid://2df4pd5knx20")
 
 @onready var water_layer: TileMapLayer = $Layers/WaterLayer
 @onready var grass_layer: TileMapLayer = $Layers/GrassLayer
@@ -11,18 +12,31 @@ var plant_scene: PackedScene = preload("uid://boqy2w11hcfuy")
 #@onready var day_time_color: CanvasModulate = $Overlay/DayTimeColor
 @onready var day_timer: Timer = $Timers/DayTimer
 @onready var day_transition_layer: ColorRect = $Overlay/CanvasLayer/DayTransitionLayer
+@onready var player: CharacterBody2D = $Objects/Player
+@onready var plant_info_container: Control = $Overlay/CanvasLayer/PlantInfoContainer
+@onready var rain_floor_particles: GPUParticles2D = $Layers/RainFloorParticles
+@onready var rain_sky_particles: GPUParticles2D = $Overlay/RainSkyParticles
 
 @export var daytime_color: Gradient
+@export var rain_color: Color
 
 var used_cells: Array[Vector2i]
 
+var raining: bool = false:
+	set(value):
+		raining = value
+		rain_floor_particles.emitting = value
+		rain_sky_particles.emitting = value
 
 func _ready() -> void:
 	SignalHub.tool_use.connect(_on_tool_use)
+	SignalHub.diagnose.connect(_on_diagnose)
+	SignalHub.death.connect(_on_plant_death)
+	Data.forecast_rain = [true, false].pick_random()
 
 func _process(_delta: float) -> void:
 	var daytime_point = 1 - (day_timer.time_left / day_timer.wait_time)
-	var color = daytime_color.sample(daytime_point)
+	var color = daytime_color.sample(daytime_point).lerp(rain_color, 0.5 if raining else 0.0)
 	$Overlay/DayTimeColor.color = color
 	if Input.is_action_just_pressed("day_change"):
 		day_restart()
@@ -35,9 +49,10 @@ func _on_tool_use(tool: Enum.Tool, pos: Vector2):
 	var has_soil: bool = grid_coord in soil_layer.get_used_cells()
 	match tool:
 		Enum.Tool.HOE:
-			print(grid_coord)
 			if grass_layer.get_cell_tile_data(grid_coord).get_custom_data("Farmable"):
 				soil_layer.set_cells_terrain_connect([grid_coord], 0, 0)
+			if raining:
+				water_patch_layer.set_cell(grid_coord, 0, Vector2i(randi_range(0, 2), 0))
 		Enum.Tool.AXE, Enum.Tool.SWORD:
 			for object in get_tree().get_nodes_in_group("Objects"):
 				if object.position.distance_to(pos) < 20:
@@ -50,9 +65,21 @@ func _on_tool_use(tool: Enum.Tool, pos: Vector2):
 				print("fishing")
 		Enum.Tool.SEED:
 			if has_soil and grid_coord not in used_cells:
+				var plant_resource = PlantResource.new()
+				plant_resource.setup(player.current_seed)
 				var plant = plant_scene.instantiate()
-				plant.setup(grid_coord, objects)
+				plant.setup(grid_coord, objects, plant_resource)
 				used_cells.append(grid_coord)
+				
+				var plant_info = plant_info_scene.instantiate()
+				plant_info.setup(plant_resource)
+				plant_info_container.add(plant_info)
+
+func _on_diagnose() -> void:
+	plant_info_container.visible = not plant_info_container.visible
+
+func _on_plant_death(coord: Vector2i) -> void:
+	used_cells.erase(coord)
 
 func day_restart() -> void:
 	var tween = create_tween()
@@ -62,6 +89,18 @@ func day_restart() -> void:
 	tween.tween_property(day_transition_layer.material, "shader_parameter/progress", 0.0, 1.0)
 
 func level_restart():
+	for plant in get_tree().get_nodes_in_group("Plants"):
+		plant.grow(plant.coord in water_patch_layer.get_used_cells())
+	water_patch_layer.clear()
+	plant_info_container.update_all()
+	
+	raining = Data.forecast_rain
+	Data.forecast_rain = [true, false].pick_random()
+	
+	if raining:
+		for grid_coord in soil_layer.get_used_cells():
+			water_patch_layer.set_cell(grid_coord, 0, Vector2i(randi_range(0,2), 0))
+	
 	day_timer.start()
 	for object in get_tree().get_nodes_in_group("Objects"):
 		if "reset" in object:

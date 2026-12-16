@@ -23,7 +23,8 @@ var health: int = 3:
 
 
 func _ready() -> void:
-	create_apples(3)
+	flash_sprite_2d.frame = [0,1].pick_random()
+	create_apples(randi_range(0,3))
 
 func _enter_tree() -> void:
 	add_to_group(GROUP_NAME)

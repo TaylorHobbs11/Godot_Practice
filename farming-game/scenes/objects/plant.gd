@@ -1,8 +1,36 @@
 extends StaticBody2D
 
+const GROUP_NAME: String = "Plants"
+
+@export var resource: PlantResource
+@onready var flash_sprite_2d: Sprite2D = $FlashSprite2D
+
+
 var coord: Vector2i
 
-func setup(grid_coord: Vector2i, parent: Node2D):
+
+func _enter_tree() -> void:
+	add_to_group(GROUP_NAME)
+
+func setup(grid_coord: Vector2i, parent: Node2D, plant_resource: PlantResource):
 	position = grid_coord * Data.TILE_SIZE + Vector2i(8,5)
 	parent.add_child(self)
 	coord = grid_coord
+	resource = plant_resource
+	flash_sprite_2d.texture = resource.texture
+	
+	
+
+func grow(watered: bool) -> void:
+	if watered:
+		resource.grow(flash_sprite_2d)
+	else:
+		if resource.die():
+			queue_free()
+
+
+func _on_collision_area_body_entered(_body: Node2D) -> void:
+	if resource.get_complete():
+		flash_sprite_2d.flash(0.2, 0.4, queue_free)
+		SignalHub.death.emit(coord)
+		resource.dead = true

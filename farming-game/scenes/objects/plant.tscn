@@ -1,21 +1,31 @@
 [gd_scene format=3 uid="uid://boqy2w11hcfuy"]
 
 [ext_resource type="Script" uid="uid://q6wc61h7fvet" path="res://scenes/objects/plant.gd" id="1_fvfks"]
-[ext_resource type="Texture2D" uid="uid://b41e01wg87oo5" path="res://graphics/plants/wheat.png" id="1_re4db"]
+[ext_resource type="PackedScene" uid="uid://b1a4cl0kv3lpw" path="res://scenes/vfx/flash_sprite_2d.tscn" id="2_fvfks"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_6fhyq"]
 radius = 3.0
 height = 8.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_fvfks"]
 
 [node name="Plant" type="StaticBody2D" unique_id=1681195302]
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("1_fvfks")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1728018925]
+[node name="FlashSprite2D" parent="." unique_id=1514747352 instance=ExtResource("2_fvfks")]
 position = Vector2(0, -9)
-texture = ExtResource("1_re4db")
 hframes = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=429406884]
 shape = SubResource("CapsuleShape2D_6fhyq")
+
+[node name="CollisionArea" type="Area2D" parent="." unique_id=1235270795]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CollisionArea" unique_id=899716196]
+shape = SubResource("CircleShape2D_fvfks")
+
+[connection signal="body_entered" from="CollisionArea" to="." method="_on_collision_area_body_entered"]

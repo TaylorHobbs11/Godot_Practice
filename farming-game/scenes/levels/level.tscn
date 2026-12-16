@@ -6,9 +6,12 @@
 [ext_resource type="Texture2D" uid="uid://b1cmu3aai85qc" path="res://graphics/tilesets/grass.png" id="2_urvlt"]
 [ext_resource type="Texture2D" uid="uid://cpjr8yl2yentc" path="res://graphics/tilesets/soil.png" id="3_d4w6o"]
 [ext_resource type="Texture2D" uid="uid://vrdy2gp08qay" path="res://graphics/tilesets/soil_water.png" id="5_d4w6o"]
+[ext_resource type="Texture2D" uid="uid://lgw5hjy4jrx0" path="res://graphics/weather/floor.png" id="6_xfk5q"]
 [ext_resource type="PackedScene" uid="uid://d2530w2lrixv4" path="res://scenes/objects/tree.tscn" id="7_mbbpy"]
 [ext_resource type="PackedScene" uid="uid://vem02mh7silc" path="res://scenes/objects/simple_object.tscn" id="8_ouxo3"]
 [ext_resource type="Shader" uid="uid://2dfugyjih0oe" path="res://shaders/circle_transition.gdshader" id="9_icy5c"]
+[ext_resource type="PackedScene" uid="uid://gxfhn8vu2d0l" path="res://scenes/ui/plant_info_container.tscn" id="10_rmjfq"]
+[ext_resource type="Texture2D" uid="uid://da1u0rhfjt8a3" path="res://graphics/weather/drops.png" id="12_qogh7"]
 
 [sub_resource type="Gradient" id="Gradient_n4sul"]
 offsets = PackedFloat32Array(0, 0.34042552, 0.5212766, 1)
@@ -827,13 +830,46 @@ texture = ExtResource("5_d4w6o")
 [sub_resource type="TileSet" id="TileSet_dwbtc"]
 sources/0 = SubResource("TileSetAtlasSource_rmjfq")
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_6q0ak"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_5x5vq"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(600, 500, 1)
+gravity = Vector3(0, 0, 0)
+anim_speed_min = 0.39999998
+anim_speed_max = 2.0
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_ouxo3"]
 shader = ExtResource("9_icy5c")
 shader_parameter/progress = 0.0
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_vrpuy"]
+particles_animation = true
+particles_anim_h_frames = 3
+particles_anim_v_frames = 1
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_8iyoh"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(600, 500, 1)
+direction = Vector3(-1, 1, 0)
+spread = 5.0
+initial_velocity_min = 40.0
+initial_velocity_max = 50.0
+gravity = Vector3(0, 0, 0)
+anim_speed_min = 0.39999998
+anim_speed_max = 2.0
+
 [node name="Level" type="Node2D" unique_id=1754580278]
 script = ExtResource("1_urvlt")
 daytime_color = SubResource("Gradient_n4sul")
+rain_color = Color(0.8156863, 0.8156863, 0.8156863, 1)
 
 [node name="Layers" type="Node2D" parent="." unique_id=1369419511]
 
@@ -856,6 +892,14 @@ tile_set = SubResource("TileSet_jq8tk")
 z_index = -2
 tile_set = SubResource("TileSet_dwbtc")
 
+[node name="RainFloorParticles" type="GPUParticles2D" parent="Layers" unique_id=770719074]
+material = SubResource("CanvasItemMaterial_6q0ak")
+position = Vector2(266, 388)
+emitting = false
+amount = 100
+texture = ExtResource("6_xfk5q")
+process_material = SubResource("ParticleProcessMaterial_5x5vq")
+
 [node name="Objects" type="Node2D" parent="." unique_id=1005867124]
 y_sort_enabled = true
 
@@ -865,17 +909,165 @@ position = Vector2(186, 342)
 [node name="Tree" parent="Objects" unique_id=1054826232 instance=ExtResource("7_mbbpy")]
 position = Vector2(144, 373)
 
+[node name="Tree2" parent="Objects" unique_id=923654318 instance=ExtResource("7_mbbpy")]
+position = Vector2(60, 171)
+
+[node name="Tree3" parent="Objects" unique_id=75221570 instance=ExtResource("7_mbbpy")]
+position = Vector2(-30, 177)
+
+[node name="Tree4" parent="Objects" unique_id=1987189505 instance=ExtResource("7_mbbpy")]
+position = Vector2(-75, 221)
+
+[node name="Tree5" parent="Objects" unique_id=1108002511 instance=ExtResource("7_mbbpy")]
+position = Vector2(-94, 272)
+
+[node name="Tree6" parent="Objects" unique_id=613909544 instance=ExtResource("7_mbbpy")]
+position = Vector2(-151, 313)
+
+[node name="Tree7" parent="Objects" unique_id=159352298 instance=ExtResource("7_mbbpy")]
+position = Vector2(-152, 417)
+
+[node name="Tree8" parent="Objects" unique_id=1545808585 instance=ExtResource("7_mbbpy")]
+position = Vector2(-103, 443)
+
+[node name="Tree9" parent="Objects" unique_id=130589887 instance=ExtResource("7_mbbpy")]
+position = Vector2(-99, 523)
+
+[node name="Tree10" parent="Objects" unique_id=103676385 instance=ExtResource("7_mbbpy")]
+position = Vector2(-76, 579)
+
+[node name="Tree11" parent="Objects" unique_id=2143828158 instance=ExtResource("7_mbbpy")]
+position = Vector2(-34, 589)
+
+[node name="Tree12" parent="Objects" unique_id=1647691686 instance=ExtResource("7_mbbpy")]
+position = Vector2(7, 592)
+
+[node name="Tree13" parent="Objects" unique_id=325400871 instance=ExtResource("7_mbbpy")]
+position = Vector2(76, 584)
+
+[node name="Tree14" parent="Objects" unique_id=1604375143 instance=ExtResource("7_mbbpy")]
+position = Vector2(129, 561)
+
+[node name="Tree15" parent="Objects" unique_id=1510187870 instance=ExtResource("7_mbbpy")]
+position = Vector2(181, 535)
+
+[node name="Tree16" parent="Objects" unique_id=1552342451 instance=ExtResource("7_mbbpy")]
+position = Vector2(123, 489)
+
+[node name="Tree17" parent="Objects" unique_id=746054850 instance=ExtResource("7_mbbpy")]
+position = Vector2(53, 470)
+
+[node name="Tree18" parent="Objects" unique_id=265959369 instance=ExtResource("7_mbbpy")]
+position = Vector2(11, 511)
+
+[node name="Tree19" parent="Objects" unique_id=1119335556 instance=ExtResource("7_mbbpy")]
+position = Vector2(-42, 483)
+
+[node name="Tree20" parent="Objects" unique_id=215751695 instance=ExtResource("7_mbbpy")]
+position = Vector2(-43, 528)
+
+[node name="Tree21" parent="Objects" unique_id=1319530362 instance=ExtResource("7_mbbpy")]
+position = Vector2(85, 530)
+
+[node name="Tree22" parent="Objects" unique_id=1033392183 instance=ExtResource("7_mbbpy")]
+position = Vector2(29, 547)
+
+[node name="Tree23" parent="Objects" unique_id=1662371538 instance=ExtResource("7_mbbpy")]
+position = Vector2(230, 525)
+
+[node name="Tree24" parent="Objects" unique_id=522452159 instance=ExtResource("7_mbbpy")]
+position = Vector2(286, 532)
+
+[node name="Tree25" parent="Objects" unique_id=1289721102 instance=ExtResource("7_mbbpy")]
+position = Vector2(346, 581)
+
+[node name="Tree26" parent="Objects" unique_id=1916853441 instance=ExtResource("7_mbbpy")]
+position = Vector2(429, 602)
+
+[node name="Tree27" parent="Objects" unique_id=1045535623 instance=ExtResource("7_mbbpy")]
+position = Vector2(506, 607)
+
+[node name="Tree28" parent="Objects" unique_id=1172111146 instance=ExtResource("7_mbbpy")]
+position = Vector2(572, 602)
+
+[node name="Tree29" parent="Objects" unique_id=199803575 instance=ExtResource("7_mbbpy")]
+position = Vector2(560, 556)
+
+[node name="Tree30" parent="Objects" unique_id=1051591122 instance=ExtResource("7_mbbpy")]
+position = Vector2(538, 650)
+
+[node name="Tree31" parent="Objects" unique_id=221635715 instance=ExtResource("7_mbbpy")]
+position = Vector2(515, 536)
+
+[node name="Tree32" parent="Objects" unique_id=254769647 instance=ExtResource("7_mbbpy")]
+position = Vector2(487, 475)
+
+[node name="Tree33" parent="Objects" unique_id=1227247677 instance=ExtResource("7_mbbpy")]
+position = Vector2(497, 429)
+
+[node name="Tree34" parent="Objects" unique_id=654820900 instance=ExtResource("7_mbbpy")]
+position = Vector2(556, 396)
+
+[node name="Tree35" parent="Objects" unique_id=1830614304 instance=ExtResource("7_mbbpy")]
+position = Vector2(605, 356)
+
+[node name="Tree36" parent="Objects" unique_id=619187677 instance=ExtResource("7_mbbpy")]
+position = Vector2(590, 306)
+
+[node name="Tree37" parent="Objects" unique_id=1599783979 instance=ExtResource("7_mbbpy")]
+position = Vector2(568, 245)
+
+[node name="Tree38" parent="Objects" unique_id=963403325 instance=ExtResource("7_mbbpy")]
+position = Vector2(521, 197)
+
+[node name="Tree39" parent="Objects" unique_id=989631524 instance=ExtResource("7_mbbpy")]
+position = Vector2(497, 137)
+
+[node name="Tree40" parent="Objects" unique_id=1071700007 instance=ExtResource("7_mbbpy")]
+position = Vector2(455, 202)
+
+[node name="Tree41" parent="Objects" unique_id=410011160 instance=ExtResource("7_mbbpy")]
+position = Vector2(390, 174)
+
+[node name="Tree42" parent="Objects" unique_id=648023942 instance=ExtResource("7_mbbpy")]
+position = Vector2(343, 153)
+
+[node name="Tree43" parent="Objects" unique_id=175056905 instance=ExtResource("7_mbbpy")]
+position = Vector2(300, 129)
+
+[node name="Tree44" parent="Objects" unique_id=5078122 instance=ExtResource("7_mbbpy")]
+position = Vector2(255, 122)
+
+[node name="Tree45" parent="Objects" unique_id=112973070 instance=ExtResource("7_mbbpy")]
+position = Vector2(220, 159)
+
+[node name="Tree46" parent="Objects" unique_id=1834259522 instance=ExtResource("7_mbbpy")]
+position = Vector2(67, 347)
+
+[node name="Tree47" parent="Objects" unique_id=202012721 instance=ExtResource("7_mbbpy")]
+position = Vector2(1, 280)
+
+[node name="Tree48" parent="Objects" unique_id=1564423158 instance=ExtResource("7_mbbpy")]
+position = Vector2(-21, 370)
+
+[node name="Tree49" parent="Objects" unique_id=926675703 instance=ExtResource("7_mbbpy")]
+position = Vector2(77, 418)
+
+[node name="Tree50" parent="Objects" unique_id=592969647 instance=ExtResource("7_mbbpy")]
+position = Vector2(195, 444)
+
+[node name="Tree51" parent="Objects" unique_id=2084011539 instance=ExtResource("7_mbbpy")]
+position = Vector2(334, 478)
+
 [node name="SimpleObject" parent="Objects" unique_id=395942415 instance=ExtResource("8_ouxo3")]
 z_index = -1
 position = Vector2(131, 303)
-size = 1
-style = 1
 random_bool = true
 
 [node name="SimpleObject2" parent="Objects" unique_id=525309254 instance=ExtResource("8_ouxo3")]
+z_index = -1
 position = Vector2(170, 288)
-size = 2
-style = 1
+size = 1
 random_bool = true
 
 [node name="SimpleObject3" parent="Objects" unique_id=238353079 instance=ExtResource("8_ouxo3")]
@@ -884,8 +1076,238 @@ position = Vector2(198, 302)
 size = 1
 
 [node name="SimpleObject4" parent="Objects" unique_id=888562966 instance=ExtResource("8_ouxo3")]
-z_index = -1
 position = Vector2(218, 285)
+size = 2
+random_bool = true
+
+[node name="SimpleObject5" parent="Objects" unique_id=1788259416 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(259, 258)
+style = 1
+random_bool = true
+
+[node name="SimpleObject6" parent="Objects" unique_id=882562989 instance=ExtResource("8_ouxo3")]
+position = Vector2(214, 228)
+size = 2
+style = 1
+random_bool = true
+
+[node name="SimpleObject7" parent="Objects" unique_id=296060723 instance=ExtResource("8_ouxo3")]
+position = Vector2(173, 206)
+size = 2
+random_bool = true
+
+[node name="SimpleObject8" parent="Objects" unique_id=166168642 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(133, 204)
+size = 1
+random_bool = true
+
+[node name="SimpleObject9" parent="Objects" unique_id=1484002132 instance=ExtResource("8_ouxo3")]
+position = Vector2(83, 214)
+size = 2
+style = 1
+random_bool = true
+
+[node name="SimpleObject10" parent="Objects" unique_id=242742503 instance=ExtResource("8_ouxo3")]
+position = Vector2(36, 217)
+size = 3
+style = 1
+random_bool = true
+
+[node name="SimpleObject11" parent="Objects" unique_id=998970418 instance=ExtResource("8_ouxo3")]
+position = Vector2(-18, 225)
+size = 2
+style = 1
+random_bool = true
+
+[node name="SimpleObject12" parent="Objects" unique_id=1476332289 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(-43, 260)
+size = 1
+style = 1
+random_bool = true
+
+[node name="SimpleObject13" parent="Objects" unique_id=1642422799 instance=ExtResource("8_ouxo3")]
+position = Vector2(-67, 309)
+size = 3
+random_bool = true
+
+[node name="SimpleObject14" parent="Objects" unique_id=277806843 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(-90, 339)
+size = 1
+random_bool = true
+
+[node name="SimpleObject15" parent="Objects" unique_id=1143364418 instance=ExtResource("8_ouxo3")]
+position = Vector2(-88, 391)
+size = 2
+style = 1
+random_bool = true
+
+[node name="SimpleObject16" parent="Objects" unique_id=1380501334 instance=ExtResource("8_ouxo3")]
+position = Vector2(-60, 422)
+size = 2
+random_bool = true
+
+[node name="SimpleObject17" parent="Objects" unique_id=1905114035 instance=ExtResource("8_ouxo3")]
+position = Vector2(-20, 435)
+size = 3
+style = 1
+random_bool = true
+
+[node name="SimpleObject18" parent="Objects" unique_id=1489775707 instance=ExtResource("8_ouxo3")]
+position = Vector2(2, 458)
+size = 2
+random_bool = true
+
+[node name="SimpleObject19" parent="Objects" unique_id=282819268 instance=ExtResource("8_ouxo3")]
+position = Vector2(47, 512)
+size = 2
+random_bool = true
+
+[node name="SimpleObject20" parent="Objects" unique_id=1362441737 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(128, 519)
+size = 1
+style = 1
+random_bool = true
+
+[node name="SimpleObject21" parent="Objects" unique_id=730533311 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(199, 501)
+random_bool = true
+
+[node name="SimpleObject22" parent="Objects" unique_id=978176590 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(273, 503)
+size = 1
+style = 1
+random_bool = true
+
+[node name="SimpleObject23" parent="Objects" unique_id=1873386881 instance=ExtResource("8_ouxo3")]
+position = Vector2(330, 530)
+size = 2
+random_bool = true
+
+[node name="SimpleObject24" parent="Objects" unique_id=463074527 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(382, 562)
+size = 1
+style = 1
+random_bool = true
+
+[node name="SimpleObject25" parent="Objects" unique_id=1956154556 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(452, 576)
+size = 1
+style = 1
+random_bool = true
+
+[node name="SimpleObject26" parent="Objects" unique_id=669674731 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(492, 582)
+size = 1
+random_bool = true
+
+[node name="SimpleObject27" parent="Objects" unique_id=2016231489 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(476, 526)
+size = 1
+style = 1
+random_bool = true
+
+[node name="SimpleObject28" parent="Objects" unique_id=1584492527 instance=ExtResource("8_ouxo3")]
+position = Vector2(426, 508)
+size = 2
+random_bool = true
+
+[node name="SimpleObject29" parent="Objects" unique_id=388120323 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(453, 459)
+size = 1
+random_bool = true
+
+[node name="SimpleObject30" parent="Objects" unique_id=286169974 instance=ExtResource("8_ouxo3")]
+position = Vector2(454, 409)
+size = 3
+style = 1
+random_bool = true
+
+[node name="SimpleObject31" parent="Objects" unique_id=1895224497 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(484, 393)
+size = 1
+random_bool = true
+
+[node name="SimpleObject32" parent="Objects" unique_id=1268592421 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(519, 367)
+random_bool = true
+
+[node name="SimpleObject33" parent="Objects" unique_id=1975312894 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(540, 350)
+size = 1
+style = 1
+random_bool = true
+
+[node name="SimpleObject34" parent="Objects" unique_id=663674848 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(527, 306)
+size = 1
+random_bool = true
+
+[node name="SimpleObject35" parent="Objects" unique_id=800822627 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(476, 298)
+random_bool = true
+
+[node name="SimpleObject36" parent="Objects" unique_id=1970305867 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(448, 287)
+random_bool = true
+
+[node name="SimpleObject37" parent="Objects" unique_id=332894321 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(402, 244)
+size = 1
+random_bool = true
+
+[node name="SimpleObject38" parent="Objects" unique_id=1809821940 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(361, 225)
+size = 1
+style = 1
+random_bool = true
+
+[node name="SimpleObject39" parent="Objects" unique_id=68763335 instance=ExtResource("8_ouxo3")]
+position = Vector2(316, 214)
+size = 2
+random_bool = true
+
+[node name="SimpleObject40" parent="Objects" unique_id=1078014991 instance=ExtResource("8_ouxo3")]
+position = Vector2(360, 269)
+size = 3
+style = 1
+random_bool = true
+
+[node name="SimpleObject41" parent="Objects" unique_id=672214822 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(397, 338)
+style = 1
+random_bool = true
+
+[node name="SimpleObject42" parent="Objects" unique_id=44094848 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(404, 399)
+size = 1
+style = 1
+random_bool = true
+
+[node name="SimpleObject43" parent="Objects" unique_id=1131407428 instance=ExtResource("8_ouxo3")]
+position = Vector2(404, 399)
+size = 3
 random_bool = true
 
 [node name="Overlay" type="Node2D" parent="." unique_id=1030819896]
@@ -902,6 +1324,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.0885599, 0.0885599, 0.0885599, 1)
+
+[node name="PlantInfoContainer" parent="Overlay/CanvasLayer" unique_id=1279652749 instance=ExtResource("10_rmjfq")]
+
+[node name="RainSkyParticles" type="GPUParticles2D" parent="Overlay" unique_id=1426708607]
+material = SubResource("CanvasItemMaterial_vrpuy")
+position = Vector2(203, 341)
+emitting = false
+amount = 100
+texture = ExtResource("12_qogh7")
+process_material = SubResource("ParticleProcessMaterial_8iyoh")
 
 [node name="Timers" type="Node" parent="." unique_id=61761241]
 
