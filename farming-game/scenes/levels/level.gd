@@ -32,6 +32,7 @@ func _ready() -> void:
 	SignalHub.tool_use.connect(_on_tool_use)
 	SignalHub.diagnose.connect(_on_diagnose)
 	SignalHub.death.connect(_on_plant_death)
+	SignalHub.day_change.connect(_on_day_change)
 	Data.forecast_rain = [true, false].pick_random()
 
 func _process(_delta: float) -> void:
@@ -80,6 +81,9 @@ func _on_diagnose() -> void:
 
 func _on_plant_death(coord: Vector2i) -> void:
 	used_cells.erase(coord)
+
+func _on_day_change() -> void:
+	day_restart()
 
 func day_restart() -> void:
 	var tween = create_tween()

@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://bkxgkcxe1ojw0"]
+
+[ext_resource type="Script" uid="uid://61tfw67ashyd" path="res://scenes/objects/bed.gd" id="1_jx3i1"]
+[ext_resource type="Texture2D" uid="uid://cp17uql2yvcxi" path="res://graphics/objects/bed.png" id="2_g5a0r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ahlc3"]
+size = Vector2(14, 20)
+
+[node name="Bed" type="StaticBody2D" unique_id=1601701493]
+collision_layer = 12
+collision_mask = 0
+script = ExtResource("1_jx3i1")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1007935859]
+texture = ExtResource("2_g5a0r")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1264911232]
+shape = SubResource("RectangleShape2D_ahlc3")

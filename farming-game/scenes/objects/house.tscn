@@ -4,6 +4,12 @@
 [ext_resource type="Script" uid="uid://c5axa5xk3omck" path="res://scenes/objects/house.gd" id="1_gbjef"]
 [ext_resource type="Texture2D" uid="uid://dpvg3yddudamn" path="res://graphics/tilesets/walls_floor_tile.png" id="2_2jvsx"]
 [ext_resource type="Texture2D" uid="uid://cwbhys0nypuq" path="res://graphics/tilesets/roof.png" id="4_toye6"]
+[ext_resource type="PackedScene" uid="uid://8sryekh2qhoi" path="res://scenes/objects/tv.tscn" id="5_2qw3j"]
+[ext_resource type="PackedScene" uid="uid://bkxgkcxe1ojw0" path="res://scenes/objects/bed.tscn" id="6_mrani"]
+[ext_resource type="Texture2D" uid="uid://c6gdvovhpj0oj" path="res://graphics/objects/plant.png" id="7_s0mvj"]
+[ext_resource type="Texture2D" uid="uid://dvaxmp1m08kte" path="res://graphics/objects/carpet.png" id="8_661mb"]
+[ext_resource type="Texture2D" uid="uid://b1eeactik3oq3" path="res://graphics/objects/table.png" id="9_1446y"]
+[ext_resource type="Texture2D" uid="uid://baujryqqid5kt" path="res://graphics/objects/bookshelf.png" id="10_ttstl"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mq31s"]
 texture = ExtResource("2_2jvsx")
@@ -49,13 +55,18 @@ texture = ExtResource("4_toye6")
 [sub_resource type="TileSet" id="TileSet_toye6"]
 sources/0 = SubResource("TileSetAtlasSource_2qw3j")
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_5npcb"]
+
 [node name="House" type="Node2D" unique_id=2047831115]
+y_sort_enabled = true
 script = ExtResource("1_gbjef")
 
 [node name="FloorLayer" type="TileMapLayer" parent="." unique_id=1220059595]
+z_index = -1
 tile_set = SubResource("TileSet_8iyoh")
 
 [node name="WallsLayer" type="TileMapLayer" parent="." unique_id=1052970727]
+y_sort_enabled = true
 tile_map_data = PackedByteArray("AAAEAAIAAAABAAEAAAAEAAEAAAABAAEAAAAEAAAAAAABAAAAAAADAAIAAAABAAEAAAADAAEAAAABAAEAAAADAAAAAAABAAAAAAACAAMAAAABAAEAAAACAAIAAAABAAEAAAACAAEAAAABAAEAAAACAAAAAAABAAAAAAABAAMAAAABAAEAAAABAAIAAAABAAEAAAABAAEAAAABAAEAAAABAAAAAAABAAAAAAAAAAMAAAAAAAEAAAAAAAIAAAAAAAEAAAAAAAEAAAAAAAEAAAAAAAAAAAAAAAAAAAAIAAMAAAACAAEAAAAIAAIAAAACAAEAAAAIAAEAAAACAAEAAAAIAAAAAAACAAAAAAAHAAMAAAABAAEAAAAHAAIAAAABAAEAAAAHAAEAAAABAAEAAAAHAAAAAAABAAAAAAAGAAMAAAABAAEAAAAGAAIAAAABAAEAAAAGAAEAAAABAAEAAAAGAAAAAAABAAAAAAAFAAIAAAABAAEAAAAFAAEAAAABAAEAAAAFAAAAAAABAAAAAAACAAYAAAACAAIAAAACAAUAAAAFAAEAAAACAAQAAAABAAEAAAABAAYAAAABAAIAAAABAAUAAAABAAEAAAABAAQAAAABAAEAAAAAAAYAAAAAAAIAAAAAAAUAAAAAAAEAAAAAAAQAAAAAAAEAAAAIAAYAAAACAAIAAAAIAAUAAAACAAEAAAAIAAQAAAACAAEAAAAHAAYAAAABAAIAAAAHAAUAAAABAAEAAAAHAAQAAAABAAEAAAAGAAYAAAAAAAIAAAAGAAUAAAAGAAEAAAAGAAQAAAABAAEAAAAFAAUAAAABAAIAAAAFAAQAAAABAAEAAAAFAAMAAAABAAEAAAAEAAUAAAAAAAQAAAAEAAQAAAABAAEAAAAEAAMAAAABAAEAAAADAAUAAAABAAIAAAADAAQAAAABAAEAAAADAAMAAAABAAEAAAA=")
 tile_set = ExtResource("1_7nauk")
 
@@ -64,6 +75,9 @@ z_index = 2
 tile_map_data = PackedByteArray("AAAAAAYAAAAAAAUAAAABAAYAAAABAAUAAAACAAYAAAACAAUAAAAGAAYAAAAAAAUAAAAHAAYAAAABAAUAAAAIAAYAAAACAAUAAAAAAP//AAAAAAAAAAABAP//AAABAAAAAAACAP//AAABAAAAAAADAP//AAABAAAAAAAEAP//AAABAAAAAAAFAP//AAABAAAAAAAGAP//AAABAAAAAAAHAP//AAABAAAAAAAIAP//AAACAAAAAAABAAAAAAABAAEAAAACAAAAAAABAAEAAAADAAAAAAABAAEAAAAEAAAAAAABAAEAAAAFAAAAAAABAAEAAAAGAAAAAAABAAEAAAAHAAAAAAABAAEAAAACAAIAAAABAAIAAAABAAIAAAABAAIAAAAGAAIAAAABAAIAAAAHAAIAAAABAAIAAAAAAAIAAAAAAAIAAAAIAAIAAAACAAIAAAABAAUAAAABAAQAAAABAAQAAAABAAQAAAABAAMAAAABAAMAAAAHAAMAAAABAAMAAAAHAAQAAAABAAQAAAAHAAUAAAABAAQAAAAGAAUAAAAAAAQAAAAGAAQAAAABAAMAAAAIAAUAAAACAAQAAAAIAAQAAAACAAQAAAACAAUAAAACAAQAAAACAAQAAAABAAMAAAAAAAQAAAAAAAQAAAAAAAUAAAAAAAQAAAAAAAMAAAAAAAMAAAAIAAMAAAACAAMAAAACAAMAAAABAAMAAAAGAAMAAAABAAMAAAADAAEAAAABAAEAAAAEAAEAAAABAAEAAAAFAAEAAAABAAEAAAACAAEAAAABAAEAAAABAAEAAAABAAEAAAAGAAEAAAABAAEAAAAHAAEAAAABAAEAAAAIAAAAAAACAAEAAAAIAAEAAAACAAEAAAAAAAAAAAAAAAEAAAAAAAEAAAAAAAEAAAADAAIAAAABAAIAAAAEAAIAAAABAAIAAAAFAAIAAAABAAIAAAADAAMAAAABAAMAAAAEAAMAAAABAAMAAAAFAAMAAAABAAMAAAADAAQAAAABAAMAAAAEAAQAAAABAAMAAAAFAAQAAAABAAMAAAADAAUAAAAAAAUAAAAEAAUAAAABAAUAAAAFAAUAAAACAAUAAAA=")
 tile_set = SubResource("TileSet_toye6")
 
+[node name="TV" parent="." unique_id=95410356 instance=ExtResource("5_2qw3j")]
+position = Vector2(14, 19)
+
 [node name="HouseArea" type="Area2D" parent="." unique_id=123299683]
 collision_layer = 0
 collision_mask = 2
@@ -71,6 +85,45 @@ collision_mask = 2
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="HouseArea" unique_id=214642172]
 position = Vector2(0, 1)
 polygon = PackedVector2Array(1, -1, 0, 110, 47, 110, 48, 94, 64, 94, 64, 103, 79, 103, 79, 94, 96, 94, 96, 110, 144, 110, 144, -1)
+
+[node name="Bed" parent="." unique_id=1601701493 instance=ExtResource("6_mrani")]
+position = Vector2(131, 19)
+
+[node name="Plant" type="StaticBody2D" parent="." unique_id=665255816]
+position = Vector2(106, 13)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="Plant" unique_id=2078946030]
+texture = ExtResource("7_s0mvj")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Plant" unique_id=900522782]
+shape = SubResource("RectangleShape2D_5npcb")
+
+[node name="Carpet" type="Sprite2D" parent="." unique_id=455969291]
+z_index = -1
+position = Vector2(71, 54)
+texture = ExtResource("8_661mb")
+metadata/_edit_group_ = true
+
+[node name="Table" type="StaticBody2D" parent="." unique_id=1638221229]
+position = Vector2(71, 53)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="Table" unique_id=17088803]
+texture = ExtResource("9_1446y")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Table" unique_id=2085433373]
+shape = SubResource("RectangleShape2D_5npcb")
+
+[node name="Bookshelf" type="StaticBody2D" parent="." unique_id=1584597565]
+position = Vector2(72, 12)
+metadata/_edit_group_ = true
+
+[node name="Sprite2D4" type="Sprite2D" parent="Bookshelf" unique_id=1541789694]
+texture = ExtResource("10_ttstl")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="Bookshelf" unique_id=438806811]
+shape = SubResource("RectangleShape2D_5npcb")
 
 [connection signal="body_entered" from="HouseArea" to="." method="_on_house_area_body_entered"]
 [connection signal="body_exited" from="HouseArea" to="." method="_on_house_area_body_exited"]
