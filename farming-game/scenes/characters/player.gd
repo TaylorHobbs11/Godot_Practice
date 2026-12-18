@@ -7,6 +7,7 @@ const GROUP_NAME: String = "Player"
 @onready var tool_state_machine = $Animation/AnimationTree.get("parameters/ToolStateMachine/playback")
 @onready var tool_ui: Control = $ToolUI
 @onready var ray_cast_2d: RayCast2D = $RayCast2D
+@onready var fishing_game: Node2D = $FishingGame
 var current_tool: Enum.Tool = Enum.Tool.AXE
 var current_seed: Enum.Seed = Enum.Seed.TOMATO
 
@@ -15,15 +16,20 @@ var last_direction: Vector2
 var move_speed: float = 50.0
 
 var can_move: bool = true
+var current_state: Enum.State
 
 func _enter_tree() -> void:
 	add_to_group(GROUP_NAME)
 
 func _physics_process(_delta: float) -> void:
-	if can_move:
-		get_basic_input()
-		move()
-		animate()
+	match current_state:
+		Enum.State.DEFAULT:
+			if can_move:
+				get_basic_input()
+				move()
+				animate()
+		Enum.State.FISHING:
+			get_fishing_input()
 	
 	if direction:
 		last_direction = direction
@@ -50,6 +56,19 @@ func get_basic_input() -> void:
 	if Input.is_action_just_pressed("diagnose"):
 		SignalHub.emit_diagnose()
 
+func get_fishing_input() -> void:
+	if Input.is_action_just_pressed('action'):
+		fishing_game.move_bar()
+
+func start_fishing() -> void:
+	fishing_game.reveal()
+	current_state = Enum.State.FISHING
+	animation_tree.set("parameters/FishBlend/blend_amount", 1)
+
+func stop_fishing():
+	can_move = true
+	current_state = Enum.State.DEFAULT
+	animation_tree.set("parameters/FishBlend/blend_amount", 0)
 		
 func move() -> void:
 	direction = Input.get_vector("left", "right", "up", "down")
@@ -62,6 +81,7 @@ func animate() -> void:
 		var direction_animation = Vector2(round(direction.x), round(direction.y))
 		animation_tree.set("parameters/MoveStateMachine/Walk/blend_position", direction_animation)
 		animation_tree.set("parameters/MoveStateMachine/Idle/blend_position", direction_animation)
+		animation_tree.set("parameters/FishIdleBlend/blend_position", direction_animation)
 		for animation in Data.TOOL_STATE_ANIMATIONS.values():
 			var animation_name: String = "parameters/ToolStateMachine/" + animation + "/blend_position"
 			animation_tree.set(animation_name, direction_animation)
@@ -73,9 +93,9 @@ func tool_use_emit() -> void:
 	print(current_tool)
 
 
-func _on_animation_tree_animation_finished(anim_name: StringName) -> void:
+func _on_animation_tree_animation_finished(_anim_name: StringName) -> void:
 	can_move = true
 
 
-func _on_animation_tree_animation_started(anim_name: StringName) -> void:
+func _on_animation_tree_animation_started(_anim_name: StringName) -> void:
 	can_move = false

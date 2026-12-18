@@ -63,7 +63,7 @@ func _on_tool_use(tool: Enum.Tool, pos: Vector2):
 				water_patch_layer.set_cell(grid_coord, 0, Vector2i(randi_range(0, 2), 0))
 		Enum.Tool.FISH:
 			if not grid_coord in grass_layer.get_used_cells():
-				print("fishing")
+				player.start_fishing()
 		Enum.Tool.SEED:
 			if has_soil and grid_coord not in used_cells:
 				var plant_resource = PlantResource.new()
