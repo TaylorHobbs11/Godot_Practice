@@ -8,15 +8,18 @@ const GROUP_NAME: String = "Player"
 @onready var tool_ui: Control = $ToolUI
 @onready var ray_cast_2d: RayCast2D = $RayCast2D
 @onready var fishing_game: Node2D = $FishingGame
+@onready var sprite_2d: Sprite2D = $Sprite2D
 var current_tool: Enum.Tool = Enum.Tool.AXE
 var current_seed: Enum.Seed = Enum.Seed.TOMATO
+var current_style: Enum.Style 
+var current_state: Enum.State
 
 var direction: Vector2
 var last_direction: Vector2
 var move_speed: float = 50.0
 
 var can_move: bool = true
-var current_state: Enum.State
+
 
 func _enter_tree() -> void:
 	add_to_group(GROUP_NAME)
@@ -55,6 +58,10 @@ func get_basic_input() -> void:
 		
 	if Input.is_action_just_pressed("diagnose"):
 		SignalHub.emit_diagnose()
+	
+	if Input.is_action_just_pressed("style_toggle"):
+		current_style = posmod(current_style + 1, Enum.Style.size()) as Enum.Style
+		sprite_2d.texture = Data.PLAYER_SKINS[current_style]
 
 func get_fishing_input() -> void:
 	if Input.is_action_just_pressed('action'):

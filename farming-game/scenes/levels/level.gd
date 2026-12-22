@@ -3,6 +3,7 @@ extends Node2D
 
 var plant_scene: PackedScene = preload("uid://boqy2w11hcfuy")
 var plant_info_scene: PackedScene = preload("uid://2df4pd5knx20")
+var projectile_scene: PackedScene = preload("uid://gbpjkq6ikogm")
 
 @onready var water_layer: TileMapLayer = $Layers/WaterLayer
 @onready var grass_layer: TileMapLayer = $Layers/GrassLayer
@@ -33,6 +34,7 @@ func _ready() -> void:
 	SignalHub.diagnose.connect(_on_diagnose)
 	SignalHub.death.connect(_on_plant_death)
 	SignalHub.day_change.connect(_on_day_change)
+	SignalHub.shoot_projectile.connect(_on_shoot_projectile)
 	Data.forecast_rain = [true, false].pick_random()
 
 func _process(_delta: float) -> void:
@@ -84,6 +86,11 @@ func _on_plant_death(coord: Vector2i) -> void:
 
 func _on_day_change() -> void:
 	day_restart()
+
+func _on_shoot_projectile(start_position: Vector2, dir: Vector2) -> void:
+	var projectile = projectile_scene.instantiate()
+	projectile.setup(start_position, dir)
+	objects.add_child(projectile)
 
 func day_restart() -> void:
 	var tween = create_tween()

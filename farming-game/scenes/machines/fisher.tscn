@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://drbptkvju1amb"]
+
+[ext_resource type="PackedScene" uid="uid://7r64eqnfq7fl" path="res://scenes/machines/machine.tscn" id="1_pnbx3"]
+[ext_resource type="SpriteFrames" uid="uid://prqhluye08u2" path="res://premade/fisher.tres" id="2_3xeds"]
+[ext_resource type="Script" uid="uid://8nloj4n58ce3" path="res://scenes/machines/fisher.gd" id="2_k3aki"]
+[ext_resource type="Texture2D" uid="uid://k4r0km103lsj" path="res://graphics/ui/v_bar.png" id="4_54wso"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ftuvd"]
+size = Vector2(8, 8.5)
+
+[node name="Fisher" unique_id=148050361 instance=ExtResource("1_pnbx3")]
+script = ExtResource("2_k3aki")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." index="0" unique_id=100428899]
+sprite_frames = ExtResource("2_3xeds")
+animation = &"down"
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=828361592]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_ftuvd")
+
+[node name="Timer" type="Timer" parent="." index="2" unique_id=1344892823]
+wait_time = 20.0
+one_shot = true
+
+[node name="Control" type="Control" parent="." index="3" unique_id=2071148155]
+layout_mode = 3
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="Control" index="0" unique_id=908822530]
+custom_minimum_size = Vector2(20, 1)
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_bottom = -22.0
+grow_horizontal = 2
+grow_vertical = 2
+nine_patch_stretch = true
+texture_under = ExtResource("4_54wso")
+texture_progress = ExtResource("4_54wso")
+tint_under = Color(0.18039216, 0.18039216, 0.18039216, 1)
+tint_progress = Color(0.24705882, 1, 0.3882353, 1)
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -1,7 +1,8 @@
 extends CharacterBody2D
 
 
-const GROUP_NAME: String = "Objects"
+const GROUP_NAME1: String = "Objects"
+const GROUP_NAME2: String = "Enemies"
 
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var flash_sprite_2d: Sprite2D = $FlashSprite2D
@@ -18,16 +19,18 @@ var health: int = 3:
 			death()
 
 func _enter_tree() -> void:
-	add_to_group(GROUP_NAME)
+	add_to_group(GROUP_NAME1)
+	add_to_group(GROUP_NAME2)
 
-func _physics_process(delta: float) -> void:
+func _physics_process(_delta: float) -> void:
 	direction = (player.position - position).normalized()
 	velocity = move_speed * direction + push_direction
 	move_and_slide()
 
-func push() -> void:
+func push(dir = Vector2.ZERO) -> void:
 	var tween = get_tree().create_tween()
-	var target = (player.position - position).normalized() * -1 * push_distance
+	var target_direction = dir if dir else (player.position - position).normalized()
+	var target = target_direction * -1 * push_distance
 	tween.tween_property(self, "push_direction", target, 0.1)
 	tween.tween_property(self, "push_direction", Vector2.ZERO, 0.2)
 
@@ -36,8 +39,8 @@ func death() -> void:
 	animation_player.current_animation = "death_down"
 	
 
-func hit(tool: Enum.Tool):
+func hit(tool: Enum.Tool, dir = Vector2.ZERO):
 	if tool == Enum.Tool.SWORD:
 		flash_sprite_2d.flash()
-		push()
+		push(dir)
 		health -= 1

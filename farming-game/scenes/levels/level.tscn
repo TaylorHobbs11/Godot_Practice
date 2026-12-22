@@ -12,7 +12,10 @@
 [ext_resource type="Shader" uid="uid://2dfugyjih0oe" path="res://shaders/circle_transition.gdshader" id="9_icy5c"]
 [ext_resource type="PackedScene" uid="uid://ndbr0yyy5oqs" path="res://scenes/objects/house.tscn" id="10_qogh7"]
 [ext_resource type="PackedScene" uid="uid://gxfhn8vu2d0l" path="res://scenes/ui/plant_info_container.tscn" id="10_rmjfq"]
+[ext_resource type="PackedScene" uid="uid://jagwlsp7f7ck" path="res://scenes/machines/sprinkler.tscn" id="11_8iyoh"]
+[ext_resource type="PackedScene" uid="uid://bofqkfrx24syk" path="res://scenes/machines/scarecrow.tscn" id="12_5mi6g"]
 [ext_resource type="Texture2D" uid="uid://da1u0rhfjt8a3" path="res://graphics/weather/drops.png" id="12_qogh7"]
+[ext_resource type="PackedScene" uid="uid://c1ngrhhxby0j6" path="res://scenes/objects/blob.tscn" id="13_b8j7q"]
 
 [sub_resource type="Gradient" id="Gradient_n4sul"]
 offsets = PackedFloat32Array(0, 0.34042552, 0.5212766, 1)
@@ -866,6 +869,8 @@ initial_velocity_max = 50.0
 gravity = Vector3(0, 0, 0)
 anim_speed_min = 0.39999998
 anim_speed_max = 2.0
+sub_emitter_mode = 2
+sub_emitter_amount_at_end = 1
 
 [node name="Level" type="Node2D" unique_id=1754580278]
 script = ExtResource("1_urvlt")
@@ -1063,13 +1068,13 @@ position = Vector2(334, 478)
 
 [node name="SimpleObject" parent="Objects" unique_id=395942415 instance=ExtResource("8_ouxo3")]
 position = Vector2(131, 303)
-size = 3
-style = 1
+size = 2
 random_bool = true
 
 [node name="SimpleObject2" parent="Objects" unique_id=525309254 instance=ExtResource("8_ouxo3")]
+z_index = -1
 position = Vector2(170, 288)
-size = 2
+size = 1
 random_bool = true
 
 [node name="SimpleObject3" parent="Objects" unique_id=238353079 instance=ExtResource("8_ouxo3")]
@@ -1080,6 +1085,7 @@ size = 1
 [node name="SimpleObject4" parent="Objects" unique_id=888562966 instance=ExtResource("8_ouxo3")]
 z_index = -1
 position = Vector2(218, 285)
+size = 1
 random_bool = true
 
 [node name="SimpleObject6" parent="Objects" unique_id=882562989 instance=ExtResource("8_ouxo3")]
@@ -1088,33 +1094,32 @@ position = Vector2(214, 228)
 random_bool = true
 
 [node name="SimpleObject7" parent="Objects" unique_id=296060723 instance=ExtResource("8_ouxo3")]
-z_index = -1
 position = Vector2(173, 206)
+size = 2
 style = 1
 random_bool = true
 
 [node name="SimpleObject8" parent="Objects" unique_id=166168642 instance=ExtResource("8_ouxo3")]
-z_index = -1
 position = Vector2(133, 204)
-size = 1
+size = 2
 style = 1
 random_bool = true
 
 [node name="SimpleObject9" parent="Objects" unique_id=1484002132 instance=ExtResource("8_ouxo3")]
 position = Vector2(83, 214)
 size = 3
+style = 1
 random_bool = true
 
 [node name="SimpleObject10" parent="Objects" unique_id=242742503 instance=ExtResource("8_ouxo3")]
+z_index = -1
 position = Vector2(36, 217)
-size = 2
-style = 1
+size = 1
 random_bool = true
 
 [node name="SimpleObject11" parent="Objects" unique_id=998970418 instance=ExtResource("8_ouxo3")]
 z_index = -1
 position = Vector2(-18, 225)
-size = 1
 style = 1
 random_bool = true
 
@@ -1128,29 +1133,30 @@ random_bool = true
 [node name="SimpleObject13" parent="Objects" unique_id=1642422799 instance=ExtResource("8_ouxo3")]
 z_index = -1
 position = Vector2(-67, 309)
+size = 1
 random_bool = true
 
 [node name="SimpleObject14" parent="Objects" unique_id=277806843 instance=ExtResource("8_ouxo3")]
 position = Vector2(-90, 339)
-size = 3
+size = 2
+style = 1
 random_bool = true
 
 [node name="SimpleObject15" parent="Objects" unique_id=1143364418 instance=ExtResource("8_ouxo3")]
+z_index = -1
 position = Vector2(-88, 391)
-size = 2
-style = 1
+size = 1
 random_bool = true
 
 [node name="SimpleObject16" parent="Objects" unique_id=1380501334 instance=ExtResource("8_ouxo3")]
+z_index = -1
 position = Vector2(-60, 422)
-size = 2
-style = 1
 random_bool = true
 
 [node name="SimpleObject17" parent="Objects" unique_id=1905114035 instance=ExtResource("8_ouxo3")]
-z_index = -1
 position = Vector2(-20, 435)
-size = 1
+size = 3
+style = 1
 random_bool = true
 
 [node name="SimpleObject18" parent="Objects" unique_id=1489775707 instance=ExtResource("8_ouxo3")]
@@ -1160,9 +1166,8 @@ size = 1
 random_bool = true
 
 [node name="SimpleObject19" parent="Objects" unique_id=282819268 instance=ExtResource("8_ouxo3")]
-z_index = -1
 position = Vector2(47, 512)
-style = 1
+size = 3
 random_bool = true
 
 [node name="SimpleObject20" parent="Objects" unique_id=1362441737 instance=ExtResource("8_ouxo3")]
@@ -1173,24 +1178,24 @@ random_bool = true
 [node name="SimpleObject21" parent="Objects" unique_id=730533311 instance=ExtResource("8_ouxo3")]
 z_index = -1
 position = Vector2(199, 501)
-style = 1
+size = 1
 random_bool = true
 
 [node name="SimpleObject22" parent="Objects" unique_id=978176590 instance=ExtResource("8_ouxo3")]
 z_index = -1
 position = Vector2(273, 503)
+random_bool = true
+
+[node name="SimpleObject23" parent="Objects" unique_id=1873386881 instance=ExtResource("8_ouxo3")]
+z_index = -1
+position = Vector2(330, 530)
 size = 1
 style = 1
 random_bool = true
 
-[node name="SimpleObject23" parent="Objects" unique_id=1873386881 instance=ExtResource("8_ouxo3")]
-position = Vector2(330, 530)
-size = 2
-random_bool = true
-
 [node name="SimpleObject24" parent="Objects" unique_id=463074527 instance=ExtResource("8_ouxo3")]
 position = Vector2(382, 562)
-size = 3
+size = 2
 style = 1
 random_bool = true
 
@@ -1198,96 +1203,105 @@ random_bool = true
 z_index = -1
 position = Vector2(452, 576)
 size = 1
-style = 1
 random_bool = true
 
 [node name="SimpleObject26" parent="Objects" unique_id=669674731 instance=ExtResource("8_ouxo3")]
 position = Vector2(492, 582)
 size = 3
-style = 1
 random_bool = true
 
 [node name="SimpleObject27" parent="Objects" unique_id=2016231489 instance=ExtResource("8_ouxo3")]
 z_index = -1
 position = Vector2(476, 526)
+size = 1
 random_bool = true
 
 [node name="SimpleObject28" parent="Objects" unique_id=1584492527 instance=ExtResource("8_ouxo3")]
+z_index = -1
 position = Vector2(426, 508)
-size = 2
-style = 1
+size = 1
 random_bool = true
 
 [node name="SimpleObject29" parent="Objects" unique_id=388120323 instance=ExtResource("8_ouxo3")]
 z_index = -1
 position = Vector2(453, 459)
+size = 1
 random_bool = true
 
 [node name="SimpleObject30" parent="Objects" unique_id=286169974 instance=ExtResource("8_ouxo3")]
+z_index = -1
 position = Vector2(454, 409)
-size = 2
 random_bool = true
 
 [node name="SimpleObject31" parent="Objects" unique_id=1895224497 instance=ExtResource("8_ouxo3")]
+z_index = -1
 position = Vector2(484, 393)
-size = 3
+style = 1
 random_bool = true
 
 [node name="SimpleObject32" parent="Objects" unique_id=1268592421 instance=ExtResource("8_ouxo3")]
+z_index = -1
 position = Vector2(519, 367)
-size = 2
+size = 1
 style = 1
 random_bool = true
 
 [node name="SimpleObject33" parent="Objects" unique_id=1975312894 instance=ExtResource("8_ouxo3")]
+z_index = -1
 position = Vector2(540, 350)
-size = 2
+size = 1
 style = 1
 random_bool = true
 
 [node name="SimpleObject34" parent="Objects" unique_id=663674848 instance=ExtResource("8_ouxo3")]
 z_index = -1
 position = Vector2(527, 306)
-size = 1
-style = 1
 random_bool = true
 
 [node name="SimpleObject35" parent="Objects" unique_id=800822627 instance=ExtResource("8_ouxo3")]
-z_index = -1
 position = Vector2(476, 298)
-random_bool = true
-
-[node name="SimpleObject36" parent="Objects" unique_id=1970305867 instance=ExtResource("8_ouxo3")]
-position = Vector2(448, 287)
 size = 2
 style = 1
 random_bool = true
 
+[node name="SimpleObject36" parent="Objects" unique_id=1970305867 instance=ExtResource("8_ouxo3")]
+position = Vector2(448, 287)
+size = 3
+random_bool = true
+
 [node name="SimpleObject37" parent="Objects" unique_id=332894321 instance=ExtResource("8_ouxo3")]
-z_index = -1
 position = Vector2(402, 244)
+size = 3
 random_bool = true
 
 [node name="SimpleObject41" parent="Objects" unique_id=672214822 instance=ExtResource("8_ouxo3")]
 z_index = -1
 position = Vector2(397, 338)
-style = 1
 random_bool = true
 
 [node name="SimpleObject42" parent="Objects" unique_id=44094848 instance=ExtResource("8_ouxo3")]
+z_index = -1
 position = Vector2(404, 399)
-size = 3
-style = 1
+size = 1
 random_bool = true
 
 [node name="SimpleObject43" parent="Objects" unique_id=1131407428 instance=ExtResource("8_ouxo3")]
+z_index = -1
 position = Vector2(404, 399)
-size = 3
-style = 1
 random_bool = true
 
 [node name="House" parent="Objects" unique_id=2047831115 instance=ExtResource("10_qogh7")]
 position = Vector2(234, 188)
+
+[node name="Sprinkler" parent="Objects" unique_id=148050361 instance=ExtResource("11_8iyoh")]
+position = Vector2(319, 353)
+script = null
+
+[node name="Scarecrow" parent="Objects" unique_id=1793480209 instance=ExtResource("12_5mi6g")]
+position = Vector2(318, 409)
+
+[node name="Blob" parent="Objects" unique_id=672008803 instance=ExtResource("13_b8j7q")]
+position = Vector2(230, 486)
 
 [node name="Overlay" type="Node2D" parent="." unique_id=1030819896]
 
@@ -1311,6 +1325,7 @@ material = SubResource("CanvasItemMaterial_vrpuy")
 position = Vector2(203, 341)
 emitting = false
 amount = 100
+sub_emitter = NodePath("../../Layers/RainFloorParticles")
 texture = ExtResource("12_qogh7")
 process_material = SubResource("ParticleProcessMaterial_8iyoh")
 
