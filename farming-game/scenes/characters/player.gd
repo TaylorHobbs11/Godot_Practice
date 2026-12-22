@@ -13,6 +13,7 @@ var current_tool: Enum.Tool = Enum.Tool.AXE
 var current_seed: Enum.Seed = Enum.Seed.TOMATO
 var current_style: Enum.Style 
 var current_state: Enum.State
+var current_machine: Enum.Machine
 
 var direction: Vector2
 var last_direction: Vector2
@@ -33,6 +34,10 @@ func _physics_process(_delta: float) -> void:
 				animate()
 		Enum.State.FISHING:
 			get_fishing_input()
+		Enum.State.BUILDING:
+			get_building_input()
+			move()
+			animate()
 	
 	if direction:
 		last_direction = direction
@@ -62,6 +67,9 @@ func get_basic_input() -> void:
 	if Input.is_action_just_pressed("style_toggle"):
 		current_style = posmod(current_style + 1, Enum.Style.size()) as Enum.Style
 		sprite_2d.texture = Data.PLAYER_SKINS[current_style]
+	
+	if Input.is_action_just_pressed("build"):
+		current_state = Enum.State.BUILDING
 
 func get_fishing_input() -> void:
 	if Input.is_action_just_pressed('action'):
@@ -77,6 +85,18 @@ func stop_fishing():
 	current_state = Enum.State.DEFAULT
 	animation_tree.set("parameters/FishBlend/blend_amount", 0)
 		
+func get_building_input() -> void:
+	if Input.is_action_just_pressed("build"):
+		current_state = Enum.State.DEFAULT
+	
+	if Input.is_action_just_pressed("tool_forward") or Input.is_action_just_pressed("tool_backward"):
+		var tool_direction = Input.get_axis("tool_backward", "tool_forward")
+		current_machine = posmod(current_machine + int(tool_direction), Enum.Machine.size()) as Enum.Machine
+		SignalHub.emit_machine_change(current_machine)
+	
+	if Input.is_action_just_pressed("action"):
+		SignalHub.emit_build(current_machine)
+
 func move() -> void:
 	direction = Input.get_vector("left", "right", "up", "down")
 	velocity = direction * move_speed
@@ -106,3 +126,10 @@ func _on_animation_tree_animation_finished(_anim_name: StringName) -> void:
 
 func _on_animation_tree_animation_started(_anim_name: StringName) -> void:
 	can_move = false
+
+func get_machine_coord() -> Vector2i:
+	var pos = position + last_direction * 20 + Vector2(0,8)
+	var coord = Vector2i(pos.x/ Data.TILE_SIZE, pos.y / Data.TILE_SIZE)
+	coord.x += -1 if pos.x < 0 else 0
+	coord.y += -1 if pos.y < 0 else 0
+	return coord * Data.TILE_SIZE + Vector2i(8,8)

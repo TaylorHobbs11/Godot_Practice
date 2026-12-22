@@ -17,15 +17,29 @@ var health: int = 3:
 		health = value
 		if health <= 0:
 			death()
+var plant_target: StaticBody2D
+var active: bool = true
+
+func setup(start_position: Vector2, target, parent) -> void:
+	position = start_position
+	parent.add_child(self)
+	plant_target = target
 
 func _enter_tree() -> void:
 	add_to_group(GROUP_NAME1)
 	add_to_group(GROUP_NAME2)
 
 func _physics_process(_delta: float) -> void:
-	direction = (player.position - position).normalized()
-	velocity = move_speed * direction + push_direction
-	move_and_slide()
+	if plant_target:
+		direction = (plant_target.position - position).normalized()
+		velocity = move_speed * direction + push_direction
+		move_and_slide()
+		if position.distance_to(plant_target.position) < 10 and active:
+			plant_target.damage()
+			active = false
+			death()
+	else:
+		death()
 
 func push(dir = Vector2.ZERO) -> void:
 	var tween = get_tree().create_tween()

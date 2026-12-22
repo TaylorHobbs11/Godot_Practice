@@ -4,6 +4,18 @@ extends Node2D
 var plant_scene: PackedScene = preload("uid://boqy2w11hcfuy")
 var plant_info_scene: PackedScene = preload("uid://2df4pd5knx20")
 var projectile_scene: PackedScene = preload("uid://gbpjkq6ikogm")
+var machine_scenes: Dictionary = {
+	Enum.Machine.SPRINKLER: preload("uid://jagwlsp7f7ck"),
+	Enum.Machine.SCARECROW: preload("uid://bofqkfrx24syk"),
+	Enum.Machine.FISHER: preload("uid://drbptkvju1amb"),
+}
+var blob_scene: PackedScene = preload("uid://c1ngrhhxby0j6")
+
+const MACHINE_PREVIEW_TEXTURES = {
+	Enum.Machine.SPRINKLER: {'texture':preload("res://graphics/icons/sprinkler.png"), 'offset': Vector2i(0,0)},
+	Enum.Machine.FISHER: {'texture':preload("res://graphics/icons/fisher.png"), 'offset': Vector2i(0,-4)},
+	Enum.Machine.SCARECROW: {'texture':preload("res://graphics/icons/scarecrow.png"), 'offset': Vector2i(0,-4)},
+	Enum.Machine.DELETE: {'texture':preload("res://graphics/icons/delete.png"), 'offset': Vector2i(0,0)}}
 
 @onready var water_layer: TileMapLayer = $Layers/WaterLayer
 @onready var grass_layer: TileMapLayer = $Layers/GrassLayer
@@ -17,6 +29,9 @@ var projectile_scene: PackedScene = preload("uid://gbpjkq6ikogm")
 @onready var plant_info_container: Control = $Overlay/CanvasLayer/PlantInfoContainer
 @onready var rain_floor_particles: GPUParticles2D = $Layers/RainFloorParticles
 @onready var rain_sky_particles: GPUParticles2D = $Overlay/RainSkyParticles
+@onready var machine_preview_sprite: Sprite2D = $Overlay/MachinePreviewSprite
+@onready var blob_timer: Timer = $Timers/BlobTimer
+@onready var blob_spawn_positions: Node2D = $BlobSpawnPositions
 
 @export var daytime_color: Gradient
 @export var rain_color: Color
@@ -35,14 +50,18 @@ func _ready() -> void:
 	SignalHub.death.connect(_on_plant_death)
 	SignalHub.day_change.connect(_on_day_change)
 	SignalHub.shoot_projectile.connect(_on_shoot_projectile)
+	SignalHub.build.connect(_on_build)
+	SignalHub.machine_change.connect(_on_machine_change)
+	SignalHub.water_plants.connect(_on_water_plants)
 	Data.forecast_rain = [true, false].pick_random()
 
 func _process(_delta: float) -> void:
 	var daytime_point = 1 - (day_timer.time_left / day_timer.wait_time)
 	var color = daytime_color.sample(daytime_point).lerp(rain_color, 0.5 if raining else 0.0)
 	$Overlay/DayTimeColor.color = color
-	if Input.is_action_just_pressed("day_change"):
-		day_restart()
+	
+	machine_preview_sprite.visible = player.current_state == Enum.State.BUILDING
+	machine_preview_sprite.position = player.get_machine_coord() + MACHINE_PREVIEW_TEXTURES[player.current_machine]["offset"]
 	
 
 func _on_tool_use(tool: Enum.Tool, pos: Vector2):
@@ -92,6 +111,29 @@ func _on_shoot_projectile(start_position: Vector2, dir: Vector2) -> void:
 	projectile.setup(start_position, dir)
 	objects.add_child(projectile)
 
+func _on_build(current_machine: Enum.Machine) -> void:
+	if current_machine != Enum.Machine.DELETE:
+		var machine = machine_scenes[current_machine].instantiate()
+		machine.setup(player.get_machine_coord(), self, objects)
+	else:
+		for machine in get_tree().get_nodes_in_group("Machines"):
+			machine.delete(player.get_machine_coords() / 16)
+
+func _on_machine_change(current_machine: Enum.Machine) -> void:
+	machine_preview_sprite.texture = MACHINE_PREVIEW_TEXTURES[current_machine]["texture"]
+
+func _on_water_plants(coord: Vector2i) -> void:
+	const SOIL_DIRECTIONS = [
+		Vector2i(-1, -1), Vector2i(0, -1), Vector2i(1, -1),
+		Vector2i(-1,  0),Vector2i(1,0), Vector2i(-1,  1), 
+		Vector2i(0,  1), Vector2i(1,  1)]
+	
+	for dir in SOIL_DIRECTIONS:
+		var cell = coord + dir
+		if cell in soil_layer.get_used_cells():
+			water_layer.set_cell(cell, 0, Vector2i(randi_range(0,2), 0))
+		
+
 func day_restart() -> void:
 	var tween = create_tween()
 	tween.tween_property(day_transition_layer.material, "shader_parameter/progress", 1.0, 1.0)
@@ -116,3 +158,11 @@ func level_restart():
 	for object in get_tree().get_nodes_in_group("Objects"):
 		if "reset" in object:
 			object.reset()
+
+
+func _on_blob_timer_timeout() -> void:
+	var plants = get_tree().get_nodes_in_group("plants")
+	if plants:
+		var blob = blob_scene.instantiate()
+		blob.setup(blob_spawn_positions.get_children().pick_random().position, plants.pick_random(), objects)
+	

@@ -5,6 +5,9 @@ signal diagnose
 signal death(coord: Vector2i)
 signal day_change
 signal shoot_projectile(start_position: Vector2, direction: Vector2)
+signal build(current_machine: Enum.Machine)
+signal machine_change
+signal water_plants(coord: Vector2i)
 
 
 func emit_tool_use(tool: Enum.Tool, position: Vector2) -> void:
@@ -21,3 +24,12 @@ func emit_day_change() -> void:
 
 func emit_shoot_projectile(start_position: Vector2, direction: Vector2) -> void:
 	shoot_projectile.emit(start_position, direction)
+
+func emit_build(current_machine: Enum.Machine) -> void:
+	build.emit(current_machine)
+
+func emit_machine_change(current_machine: Enum.Machine) -> void:
+	machine_change.emit(current_machine)
+
+func emit_water_plants(coord: Vector2i) -> void:
+	water_plants.emit(coord)

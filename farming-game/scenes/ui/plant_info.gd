@@ -11,8 +11,10 @@ func setup(plant_resource: PlantResource) -> void:
 	$HBoxContainer/VBoxContainer/GrowthBar.step = plant_resource.grow_speed
 	$HBoxContainer/VBoxContainer/DecayBar.max_value = plant_resource.death_max
 	$HBoxContainer/VBoxContainer/DecayBar.value = plant_resource.death_count
-	new_resource.connect("changed", queue_free)
+	new_resource.connect("changed", update)
 
 func update():
 	$HBoxContainer/VBoxContainer/GrowthBar.value = new_resource.age
 	$HBoxContainer/VBoxContainer/DecayBar.value = new_resource.death_count
+	if new_resource.death_count >= new_resource.death_max:
+		queue_free()

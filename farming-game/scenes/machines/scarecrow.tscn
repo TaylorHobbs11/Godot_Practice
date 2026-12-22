@@ -9,6 +9,7 @@ size = Vector2(7, 11)
 
 [node name="Scarecrow" unique_id=148050361 instance=ExtResource("1_atxg7")]
 script = ExtResource("2_t3vp4")
+max_range = 150.0
 
 [node name="Sprite2D" type="Sprite2D" parent="." index="0" unique_id=1231057186]
 position = Vector2(0, -8)
@@ -20,7 +21,6 @@ position = Vector2(0.5, -2.5)
 shape = SubResource("RectangleShape2D_atxg7")
 
 [node name="Timer" type="Timer" parent="." index="2" unique_id=598215986]
-wait_time = 5.0
 autostart = true
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

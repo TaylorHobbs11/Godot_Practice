@@ -18,8 +18,14 @@ func setup(grid_coord: Vector2i, parent: Node2D, plant_resource: PlantResource):
 	coord = grid_coord
 	resource = plant_resource
 	flash_sprite_2d.texture = resource.texture
-	
-	
+	resource.connect("changed", update)
+
+func update() -> void:
+	if resource.death_count >= resource.death_max:
+		queue_free()
+
+func damage() -> void:
+	resource.damage()
 
 func grow(watered: bool) -> void:
 	if watered:

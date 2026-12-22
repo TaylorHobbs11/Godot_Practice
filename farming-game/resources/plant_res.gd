@@ -8,7 +8,10 @@ class_name PlantResource extends Resource
 @export var death_max: int = 3
 
 var age: float
-var death_count: float = 0
+var death_count: float = 0:
+	set(value):
+		death_count = value
+		emit_changed()
 var dead: bool:
 	set(value):
 		dead = value
@@ -35,3 +38,6 @@ func die() -> bool:
 		emit_changed()
 		return true
 	return false
+
+func damage() -> void:
+	death_count += 1
