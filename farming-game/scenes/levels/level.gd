@@ -56,6 +56,7 @@ func _ready() -> void:
 	SignalHub.water_plants.connect(_on_water_plants)
 	SignalHub.open_shop.connect(_on_open_shop)
 	SignalHub.close_shop.connect(_on_close_shop)
+	SignalHub.close.connect(_on_close_shop)
 	Data.forecast_rain = [true, false].pick_random()
 		
 

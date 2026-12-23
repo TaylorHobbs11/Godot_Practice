@@ -10,6 +10,8 @@ signal machine_change
 signal water_plants(coord: Vector2i)
 signal open_shop(shop_type: Enum.Shop)
 signal close_shop
+signal press(shop_type: Enum.Shop)
+signal close
 
 func emit_tool_use(tool: Enum.Tool, position: Vector2) -> void:
 	tool_use.emit(tool, position)
@@ -40,3 +42,9 @@ func emit_open_shop(shop_type: Enum.Shop) -> void:
 
 func emit_close_shop() -> void:
 	close_shop.emit()
+
+func emit_press(shop_type: Enum.Shop) -> void:
+	press.emit(shop_type)
+
+func emit_close() -> void:
+	close.emit()

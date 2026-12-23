@@ -21,7 +21,7 @@ const ICON_PATHS = {
 
 var item_enum
 var shop_type: Enum.Shop
-var counter: int = 0
+var unlock: Array
 
 
 func setup(new_shop_type, new_item_enum, parent: GridContainer) -> void:
@@ -30,6 +30,7 @@ func setup(new_shop_type, new_item_enum, parent: GridContainer) -> void:
 	parent.add_child(self)
 	var source = Data.STYLE_UPGRADES if shop_type == Enum.Shop.HAT else Data.MACHINE_UPGRADE_COST
 	var data = source[item_enum]
+	unlock = Data.unlocked_machines if shop_type == Enum.Shop.MAIN else Data.unlocked_styles
 	color_rect.color = data["color"]
 	icon_texture_rect.texture = data["icon"]
 	name_label.text = data["name"]
@@ -46,3 +47,8 @@ func _on_focus_entered() -> void:
 
 func _on_focus_exited() -> void:
 	back_ground.theme_type_variation = ""
+
+
+func _on_pressed() -> void:
+	unlock.append(item_enum)
+	SignalHub.emit_press(shop_type)
