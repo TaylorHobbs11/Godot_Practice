@@ -1709,6 +1709,7 @@ stream = ExtResource("9_jk2m4")
 
 [node name="Step" type="AudioStreamPlayer2D" parent="Sounds" unique_id=671213335]
 stream = ExtResource("9_jk2m4")
+volume_db = -15.0
 
 [node name="StepTimer" type="Timer" parent="Sounds" unique_id=1822451769]
 wait_time = 0.5
