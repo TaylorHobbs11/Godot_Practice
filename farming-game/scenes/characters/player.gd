@@ -38,6 +38,8 @@ func _physics_process(_delta: float) -> void:
 			get_building_input()
 			move()
 			animate()
+		Enum.State.SHOP:
+			get_shopping_input()
 	
 	if direction:
 		last_direction = direction
@@ -97,6 +99,10 @@ func get_building_input() -> void:
 	if Input.is_action_just_pressed("action"):
 		SignalHub.emit_build(current_machine)
 
+func get_shopping_input() -> void:
+	if Input.is_action_just_pressed("ui_cancel"):
+		SignalHub.emit_close_shop()
+
 func move() -> void:
 	direction = Input.get_vector("left", "right", "up", "down")
 	velocity = direction * move_speed
@@ -117,7 +123,6 @@ func animate() -> void:
 
 func tool_use_emit() -> void:
 	SignalHub.emit_tool_use(current_tool, position + direction * 16 + Vector2(0,4))
-	print(current_tool)
 
 
 func _on_animation_tree_animation_finished(_anim_name: StringName) -> void:

@@ -27,6 +27,7 @@ const MACHINE_PREVIEW_TEXTURES = {
 @onready var day_transition_layer: ColorRect = $Overlay/CanvasLayer/DayTransitionLayer
 @onready var player: CharacterBody2D = $Objects/Player
 @onready var plant_info_container: Control = $Overlay/CanvasLayer/PlantInfoContainer
+@onready var shop_ui: Control = $Overlay/CanvasLayer/ShopUI
 @onready var rain_floor_particles: GPUParticles2D = $Layers/RainFloorParticles
 @onready var rain_sky_particles: GPUParticles2D = $Overlay/RainSkyParticles
 @onready var machine_preview_sprite: Sprite2D = $Overlay/MachinePreviewSprite
@@ -53,7 +54,10 @@ func _ready() -> void:
 	SignalHub.build.connect(_on_build)
 	SignalHub.machine_change.connect(_on_machine_change)
 	SignalHub.water_plants.connect(_on_water_plants)
+	SignalHub.open_shop.connect(_on_open_shop)
+	SignalHub.close_shop.connect(_on_close_shop)
 	Data.forecast_rain = [true, false].pick_random()
+		
 
 func _process(_delta: float) -> void:
 	var daytime_point = 1 - (day_timer.time_left / day_timer.wait_time)
@@ -133,6 +137,13 @@ func _on_water_plants(coord: Vector2i) -> void:
 		if cell in soil_layer.get_used_cells():
 			water_layer.set_cell(cell, 0, Vector2i(randi_range(0,2), 0))
 		
+func _on_open_shop(shop_type: Enum.Shop) -> void:
+	shop_ui.reveal(shop_type)
+	player.current_state = Enum.State.SHOP
+
+func _on_close_shop() -> void:
+	shop_ui.hide()
+	player.current_state = Enum.State.DEFAULT
 
 func day_restart() -> void:
 	var tween = create_tween()

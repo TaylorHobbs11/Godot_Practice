@@ -4,7 +4,6 @@ var tool_enum: Enum.Tool
 
 func setup(new_tool_enum: Enum.Tool, main_texture: Texture2D):
 	tool_enum = new_tool_enum
-	print(main_texture)
 	$TextureRect.texture = main_texture
 
 func highlight(selected: bool):

@@ -8,7 +8,8 @@ signal shoot_projectile(start_position: Vector2, direction: Vector2)
 signal build(current_machine: Enum.Machine)
 signal machine_change
 signal water_plants(coord: Vector2i)
-
+signal open_shop(shop_type: Enum.Shop)
+signal close_shop
 
 func emit_tool_use(tool: Enum.Tool, position: Vector2) -> void:
 	tool_use.emit(tool, position)
@@ -33,3 +34,9 @@ func emit_machine_change(current_machine: Enum.Machine) -> void:
 
 func emit_water_plants(coord: Vector2i) -> void:
 	water_plants.emit(coord)
+
+func emit_open_shop(shop_type: Enum.Shop) -> void:
+	open_shop.emit(shop_type)
+
+func emit_close_shop() -> void:
+	close_shop.emit()
