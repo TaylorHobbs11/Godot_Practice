@@ -122,7 +122,7 @@ func _on_build(current_machine: Enum.Machine) -> void:
 		machine.setup(player.get_machine_coord(), self, objects)
 	else:
 		for machine in get_tree().get_nodes_in_group("Machines"):
-			machine.delete(player.get_machine_coords() / 16)
+			machine.delete(player.get_machine_coord() / 16)
 
 func _on_machine_change(current_machine: Enum.Machine) -> void:
 	machine_preview_sprite.texture = MACHINE_PREVIEW_TEXTURES[current_machine]["texture"]
@@ -136,7 +136,7 @@ func _on_water_plants(coord: Vector2i) -> void:
 	for dir in SOIL_DIRECTIONS:
 		var cell = coord + dir
 		if cell in soil_layer.get_used_cells():
-			water_layer.set_cell(cell, 0, Vector2i(randi_range(0,2), 0))
+			water_patch_layer.set_cell(cell, 0, Vector2i(randi_range(0,2), 0))
 		
 func _on_open_shop(shop_type: Enum.Shop) -> void:
 	shop_ui.reveal(shop_type)

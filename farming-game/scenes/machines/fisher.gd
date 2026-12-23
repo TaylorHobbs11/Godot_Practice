@@ -22,8 +22,10 @@ func setup(pos: Vector2i, level: Node2D, parent: Node2D) -> void:
 	adjusted_coord.x += -1 if pos.x < 0 else 0
 	adjusted_coord.y += -1 if pos.y < 0 else 0
 	var tile_data = grass_layer.get_cell_tile_data(adjusted_coord) as TileData
+	if not tile_data:
+		return
 	if tile_data.get_custom_data("Coast"):
-		direction = tile_data.get_custom_data("coast")
+		direction = tile_data.get_custom_data("Coast")
 		super.setup(pos, level, parent)
 	
 

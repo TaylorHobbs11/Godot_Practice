@@ -67,7 +67,7 @@ func get_basic_input() -> void:
 		SignalHub.emit_diagnose()
 	
 	if Input.is_action_just_pressed("style_toggle"):
-		current_style = posmod(current_style + 1, Enum.Style.size()) as Enum.Style
+		current_style = posmod(current_style + 1, Data.unlocked_styles.size()) as Enum.Style
 		sprite_2d.texture = Data.PLAYER_SKINS[current_style]
 	
 	if Input.is_action_just_pressed("build"):
@@ -93,7 +93,7 @@ func get_building_input() -> void:
 	
 	if Input.is_action_just_pressed("tool_forward") or Input.is_action_just_pressed("tool_backward"):
 		var tool_direction = Input.get_axis("tool_backward", "tool_forward")
-		current_machine = posmod(current_machine + int(tool_direction), Enum.Machine.size()) as Enum.Machine
+		current_machine = posmod(current_machine + int(tool_direction), Data.unlocked_machines.size()) as Enum.Machine
 		SignalHub.emit_machine_change(current_machine)
 	
 	if Input.is_action_just_pressed("action"):
