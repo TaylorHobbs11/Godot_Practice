@@ -41,4 +41,5 @@ func start_fishing() -> void:
 
 
 func _on_timer_timeout() -> void:
+	Data.change_item(Enum.Item.FISH, 1)
 	start_fishing()

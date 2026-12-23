@@ -40,3 +40,6 @@ func _on_collision_area_body_entered(_body: Node2D) -> void:
 		flash_sprite_2d.flash(0.2, 0.4, queue_free)
 		SignalHub.death.emit(coord)
 		resource.dead = true
+		# My Solution to what the Udemy Course wanted me to do. Since the name in the Enum.Item is the same as the plant resource name just uppercased all I did was take the name and uppercased all of it and still get the same result with less code.
+		var upper_case_plant_name: String = resource.plant_name.to_upper()
+		Data.change_item(Enum.Item[upper_case_plant_name], randi_range(2,4))

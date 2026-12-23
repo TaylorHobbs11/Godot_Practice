@@ -104,3 +104,17 @@ var shop_connection: Dictionary = {
 	Enum.Shop.HAT: {"tracker": unlocked_styles, "all": STYLE_UPGRADES.keys()},
 	Enum.Shop.MAIN: {"tracker": unlocked_machines, "all": MACHINE_UPGRADE_COST.keys()},
 }
+
+var items = {
+	Enum.Item.WOOD: 0,
+	Enum.Item.APPLE: 0,
+	Enum.Item.TOMATO: 30,
+	Enum.Item.CORN: 1,
+	Enum.Item.WHEAT: 20,
+	Enum.Item.PUMPKIN: 0,
+	Enum.Item.FISH: 0
+}
+
+func change_item(item: Enum.Item, amount: int, auto_hide: bool = true) -> void:
+	items[item] += amount
+	get_tree().get_first_node_in_group("ResourceUI").reveal(auto_hide)

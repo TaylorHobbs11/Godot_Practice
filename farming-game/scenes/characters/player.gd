@@ -9,6 +9,19 @@ const GROUP_NAME: String = "Player"
 @onready var ray_cast_2d: RayCast2D = $RayCast2D
 @onready var fishing_game: Node2D = $FishingGame
 @onready var sprite_2d: Sprite2D = $Sprite2D
+@onready var tool_sounds = {
+	Enum.Tool.AXE: $Sounds/Axe,
+	Enum.Tool.SWORD: $Sounds/Axe,
+	Enum.Tool.FISH: $Sounds/Fish,
+	Enum.Tool.HOE: $Sounds/Hoe,
+	Enum.Tool.SEED: $Sounds/Seed,
+	Enum.Tool.WATER: $Sounds/Water
+}
+@onready var step_timer: Timer = $Sounds/StepTimer
+@onready var step: AudioStreamPlayer2D = $Sounds/Step
+
+
+
 var current_tool: Enum.Tool = Enum.Tool.AXE
 var current_seed: Enum.Seed = Enum.Seed.TOMATO
 var current_style: Enum.Style 
@@ -45,12 +58,17 @@ func _physics_process(_delta: float) -> void:
 		last_direction = direction
 		var ray_y = int(direction.y) if not direction.x else 0
 		ray_cast_2d.target_position = Vector2(direction.x,ray_y).normalized() * 20
+		if not step_timer.time_left:
+			step_timer.start()
+	else:
+		step_timer.stop()
 	
 func get_basic_input() -> void:
 	if Input.is_action_just_pressed("tool_forward") or Input.is_action_just_pressed("tool_backward"):
 		var tool_direction = Input.get_axis("tool_backward", "tool_forward")
 		current_tool = posmod(current_tool + int(tool_direction), Enum.Tool.size()) as Enum.Tool
 		tool_ui.reveal(true)
+		get_tree().get_first_node_in_group("ResourceUI").visible = current_tool == Enum.Tool.SEED
 
 	if Input.is_action_just_pressed("seed_forward"):
 		current_seed = posmod(current_seed + 1, Enum.Seed.size()) as Enum.Seed
@@ -102,6 +120,8 @@ func get_building_input() -> void:
 func get_shopping_input() -> void:
 	if Input.is_action_just_pressed("ui_cancel"):
 		SignalHub.emit_close_shop()
+		get_tree().get_first_node_in_group("ResourceUI").hide()
+
 
 func move() -> void:
 	direction = Input.get_vector("left", "right", "up", "down")
@@ -123,7 +143,7 @@ func animate() -> void:
 
 func tool_use_emit() -> void:
 	SignalHub.emit_tool_use(current_tool, position + direction * 16 + Vector2(0,4))
-
+	tool_sounds[current_tool].play()
 
 func _on_animation_tree_animation_finished(_anim_name: StringName) -> void:
 	can_move = true
@@ -138,3 +158,7 @@ func get_machine_coord() -> Vector2i:
 	coord.x += -1 if pos.x < 0 else 0
 	coord.y += -1 if pos.y < 0 else 0
 	return coord * Data.TILE_SIZE + Vector2i(8,8)
+
+
+func _on_step_timer_timeout() -> void:
+	step.play()

@@ -51,6 +51,8 @@ func _on_timer_timeout() -> void:
 
 
 func _on_texture_progress_bar_value_changed(value: float) -> void:
+	if value >= 100:
+		Data.change_item(Enum.Item.FISH, 1)
 	if value <= 0 or value >= 100:
 		hide()
 		get_parent().stop_fishing()

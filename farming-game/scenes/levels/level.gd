@@ -34,8 +34,11 @@ const MACHINE_PREVIEW_TEXTURES = {
 @onready var blob_timer: Timer = $Timers/BlobTimer
 @onready var blob_spawn_positions: Node2D = $BlobSpawnPositions
 
+@export var volume_curve: Curve
 @export var daytime_color: Gradient
 @export var rain_color: Color
+@onready var rain: AudioStreamPlayer = $Music/Rain
+@onready var bgm: AudioStreamPlayer = $Music/BGM
 
 var used_cells: Array[Vector2i]
 
@@ -44,6 +47,7 @@ var raining: bool = false:
 		raining = value
 		rain_floor_particles.emitting = value
 		rain_sky_particles.emitting = value
+		rain.playing = value
 
 func _ready() -> void:
 	SignalHub.tool_use.connect(_on_tool_use)
@@ -63,6 +67,7 @@ func _ready() -> void:
 func _process(_delta: float) -> void:
 	var daytime_point = 1 - (day_timer.time_left / day_timer.wait_time)
 	var color = daytime_color.sample(daytime_point).lerp(rain_color, 0.5 if raining else 0.0)
+	bgm.volume_db = volume_curve.sample(daytime_point)
 	$Overlay/DayTimeColor.color = color
 	
 	machine_preview_sprite.visible = player.current_state == Enum.State.BUILDING
@@ -92,12 +97,32 @@ func _on_tool_use(tool: Enum.Tool, pos: Vector2):
 				player.start_fishing()
 		Enum.Tool.SEED:
 			if has_soil and grid_coord not in used_cells:
+				# This is what the Udemy Course Wanted me to do
+				#var selected_item = {
+				#	Enum.Seed.TOMATO: Enum.Item.TOMATO,
+				#	Enum.Seed.WHEAT: Enum.Item.WHEAT,
+				#	Enum.Seed.PUMPKIN: Enum.Item.PUMPKIN,
+				#	Enum.Seed.CORN: Enum.Item.CORN,
+				#}[player.current_seed]
+				
+				#if Data.items[selected_item] > 0:
+				#	Data.change_item(selected_item, -1)
+				#	var plant_resource = PlantResource.new()
+				#	plant_resource.setup(player.current_seed, selected_item)
+				#	var plant = plant_scene.instantiate()
+				#	plant.setup(grid_coord, objects, plant_resource)
+				#	used_cells.append(grid_coord)
+				#	
+				#	var plant_info = plant_info_scene.instantiate()
+				#	plant_info.setup(plant_resource)
+				#	plant_info_container.add(plant_info)
+				
 				var plant_resource = PlantResource.new()
 				plant_resource.setup(player.current_seed)
 				var plant = plant_scene.instantiate()
 				plant.setup(grid_coord, objects, plant_resource)
 				used_cells.append(grid_coord)
-				
+					
 				var plant_info = plant_info_scene.instantiate()
 				plant_info.setup(plant_resource)
 				plant_info_container.add(plant_info)

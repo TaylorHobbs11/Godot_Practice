@@ -22,6 +22,7 @@ func reveal(shop_type: Enum.Shop = Enum.Shop.HAT) -> void:
 		grid_container.get_child(0).grab_focus()
 	else:
 		SignalHub.emit_close()
+		get_tree().get_first_node_in_group("ResourceUI").hide()
 
 func _on_press(shop_type: Enum.Shop) -> void:
 	reveal(shop_type)

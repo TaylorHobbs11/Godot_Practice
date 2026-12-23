@@ -16,6 +16,16 @@ var dead: bool:
 	set(value):
 		dead = value
 		emit_changed()
+#var reward: Enum.Item
+
+#func setup(seed_enum: Enum.Seed, reward_item: Enum.Item) -> void:
+#	texture = load(Data.PLANT_DATA[seed_enum]["texture"])
+#	icon_texture = load(Data.PLANT_DATA[seed_enum]["icon_texture"])
+#	plant_name = Data.PLANT_DATA[seed_enum]["name"]
+#	grow_speed = Data.PLANT_DATA[seed_enum]["grow_speed"]
+#	h_frames = Data.PLANT_DATA[seed_enum]["h_frames"]
+#	death_max = Data.PLANT_DATA[seed_enum]["death_max"]
+#	reward = reward_item
 
 func setup(seed_enum: Enum.Seed) -> void:
 	texture = load(Data.PLANT_DATA[seed_enum]["texture"])

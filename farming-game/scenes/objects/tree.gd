@@ -20,6 +20,7 @@ var health: int = 3:
 			shape.size = Vector2(12,6)
 			collision_shape_2d.shape = shape
 			collision_shape_2d.position.y = 8
+			Data.change_item(Enum.Item.WOOD, randi_range(2,4))
 
 
 func _ready() -> void:
@@ -46,6 +47,7 @@ func create_apples(num: int) -> void:
 func get_apple():
 	if apples.get_children():
 		apples.get_children().pick_random().queue_free()
+		Data.change_item(Enum.Item.APPLE, 1)
 
 func reset():
 	if health > 0:
